@@ -164,6 +164,31 @@ details.grp summary small{color:var(--muted);font-weight:500;margin-left:auto}
 .tl input{width:22px;height:22px;accent-color:var(--tirar)}.tl li.x b{text-decoration:line-through;opacity:.55}
 .tl b{font-weight:500;display:block}.tl small{color:var(--muted);font-size:12.5px}.tl .q{font-weight:700;font-size:15px;white-space:nowrap}
 .busca input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.topo-busca{position:relative}.topo-busca .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--accent);pointer-events:none}
+.topo-busca input{padding-left:46px;border-color:var(--linho);box-shadow:0 6px 18px -12px rgba(70,29,23,.4)}
+.topo-busca input:focus{outline:none;border-color:var(--gold)}
+.achados{display:grid;gap:12px}
+.achado{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line)}
+.ah{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.ah img,.ah .ph0{width:56px;height:64px;object-fit:contain;border-radius:8px;background:var(--aveia)}
+.ah small{display:block;color:var(--muted);font-size:12.5px}.ah b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+.ah .tg{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:#fff;border-radius:99px;padding:2px 8px}
+.lugar{display:grid;grid-template-columns:minmax(0,1fr) 150px 120px;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:700px){.lugar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lugar .onde{grid-column:1/-1}}
+.onde{display:grid;gap:2px}.onde b{font-size:15px;font-weight:600}.onde span{color:var(--muted);font-size:13.5px}
+.onde .nvl{color:var(--fg);font-weight:600}
+.lugar .minimapa{padding:3px;border-radius:8px}
+.mest{display:grid;gap:3px;background:var(--aveia);border-radius:8px;padding:6px}
+.mest div{position:relative;height:12px;border-bottom:3px solid var(--shelf);display:flex;align-items:center}
+.mest div em{font-style:normal;font-size:9px;color:var(--muted);position:absolute;left:-1px;top:-1px}
+.mest div.alvo{background:var(--olho)}
+.mest i{position:absolute;bottom:0;height:12px;border-radius:2px;background:var(--gold);box-shadow:0 0 0 2px #461D17}
+.achado .ver2{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:12px;font-weight:600;background:var(--band);color:var(--band-fg)}
+.fora-pl{background:var(--aveia);border-radius:12px;padding:10px 14px;font-size:14px}
+.it.achado-pisca .fr,.tubos div.achado-pisca{animation:pisca 1s ease-in-out 4;outline:4px solid var(--gold);outline-offset:2px;border-radius:6px}
+@keyframes pisca{50%{outline-color:transparent;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.it.achado-pisca .fr,.tubos div.achado-pisca{animation:none}}
 .res{display:grid;gap:8px}.res button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center}
 .res img,.res .ph0{width:46px;height:46px;object-fit:contain;border-radius:6px;background:var(--aveia)}
 .res b{display:block;font-weight:600}.res small{color:var(--muted)}
@@ -267,12 +292,14 @@ body{min-height:100vh}</style>
 </div></header>
 <nav class="tabs" aria-label="Partes do guia"><div class="w">
   <a href="#loja" data-v="loja"><svg class="ic"><use href="#i-mapa"/></svg><span>Loja</span></a><a href="#montar" data-v="montar"><svg class="ic"><use href="#i-gondola"/></svg><span>Montar</span></a><a href="#ajustes" data-v="ajustes"><svg class="ic"><use href="#i-check"/></svg><span>Ajustes</span></a><a href="#vitrines" data-v="vitrines"><svg class="ic"><use href="#i-loja"/></svg><span>Vitrines</span></a><a href="#inicio" data-v="inicio"><svg class="ic"><use href="#i-livro"/></svg><span>Como montar</span></a>
-  <a href="#tirar" data-v="tirar"><svg class="ic"><use href="#i-pacote"/></svg><span>Tirar</span></a><a href="#pedido" data-v="pedido"><svg class="ic"><use href="#i-caminhao"/></svg><span>Pedido</span></a><a href="#buscar" data-v="buscar"><svg class="ic"><use href="#i-busca"/></svg><span>Onde vai?</span></a>
+  <a href="#tirar" data-v="tirar"><svg class="ic"><use href="#i-pacote"/></svg><span>Tirar</span></a><a href="#pedido" data-v="pedido"><svg class="ic"><use href="#i-caminhao"/></svg><span>Pedido</span></a><a href="#buscar" data-v="buscar"><svg class="ic"><use href="#i-busca"/></svg><span>Achar produto</span></a>
 </div></nav>
 <main><div class="w">
 
 <section class="v" id="v-loja">
   <div class="cab"><div class="sec"><span class="eb2"><svg class="ic"><use href="#i-mapa"/></svg>Planta da loja · 93,53 m²</span><h2 class="h2">Pinheiros, <em>como ela é</em></h2><p class="sub">Cada móvel está pintado com o setor que vai nele. Toque num módulo para abrir o planograma.</p></div></div>
+  <div class="busca topo-busca"><svg class="ic"><use href="#i-busca"/></svg><label for="q0" class="vh">Achar produto</label><input id="q0" type="search" placeholder="Achar produto: nome, marca ou código" autocomplete="off"></div>
+  <div class="res" id="res0"></div>
   <div id="boxPlanta" class="planta"><svg id="svgPlanta" role="img" aria-label="Planta da loja de Pinheiros com os módulos clicáveis"></svg></div>
   <div class="legset" id="legSet"></div>
   <p class="nota">Planta do projeto executivo (Arquitetura de Consumo, R00 de 02/01/2026, folha 02/11), conferida com as fotos da visita de 14/10. A entrada fica à esquerda. Arraste para o lado no celular. Confira as medidas com trena antes de montar.</p>
@@ -335,8 +362,8 @@ body{min-height:100vh}</style>
 </section>
 
 <section class="v" id="v-buscar" hidden>
-  <div class="sec"><span class="eb2"><svg class="ic"><use href="#i-busca"/></svg>Busca</span><h2 class="h2">Onde vai <em>este produto?</em></h2></div>
-  <div class="busca"><label for="q" class="sub">Digite o nome, a marca ou o código do produto</label><input id="q" type="search" placeholder="Ex.: creatina, Essential, 886" autocomplete="off"></div>
+  <div class="sec"><span class="eb2"><svg class="ic"><use href="#i-busca"/></svg>Achar produto</span><h2 class="h2">Onde fica <em>este produto?</em></h2><p class="sub">Digite o nome, a marca ou o código. Aparece o móvel, a prateleira e a posição, com o desenho marcando o lugar.</p></div>
+  <div class="busca topo-busca"><svg class="ic"><use href="#i-busca"/></svg><label for="q" class="vh">Achar produto</label><input id="q" type="search" placeholder="Ex.: creatina Essential, ômega, 886" autocomplete="off"></div>
   <div class="res" id="res"></div>
 </section>
 </div></main>
@@ -391,7 +418,7 @@ function progresso(){
 }
 const VIS=['loja','montar','ajustes','vitrines','inicio','tirar','pedido','buscar'];
 function mostra(v){if(!VIS.includes(v))v='loja';document.body.classList.toggle('compacto',v!=='loja');VIS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='montar')desenha();if(v==='vitrines')desenhaV();if(v==='ajustes')desenhaAj();}
-window.addEventListener('hashchange',()=>{mostra(location.hash.slice(1));window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{mostra(location.hash.slice(1));if(!ACHAR)window.scrollTo(0,0)});
 // ---------- legenda de setores ----------
 $('#legSet').innerHTML=Object.entries(COR).map(([k,v])=>`<span><i class="dot" style="background:${v}"></i>${esc(k)}</span>`).join('');
 // ---------- planta ----------
@@ -424,7 +451,7 @@ function desenhaPlanta(){
   svg.innerHTML=s;
   $$('.bay',svg).forEach(g=>{const go=()=>abreSt(+g.dataset.si);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
-function abreSt(si){cur=si;selSt=si;location.hash='montar';mostra('montar');window.scrollTo(0,0)}
+function abreSt(si){cur=si;selSt=si;location.hash='montar';mostra('montar');if(!ACHAR)window.scrollTo(0,0)}
 // ---------- montar ----------
 let cur=0;
 try{const u=+localStorage.getItem('pin-plano-pos');if(u>=0&&u<ST.length)cur=u}catch(e){}
@@ -432,7 +459,7 @@ $('#grupos').innerHTML=GRUPOS.map(([n],gi)=>`<button role="tab" data-g="${gi}"><
 $$('#grupos button').forEach(b=>b.addEventListener('click',()=>{const gi=+b.dataset.g;cur=ST.findIndex((_,si)=>grupoDe(si)===gi);desenha();b.scrollIntoView({inline:'center',block:'nearest'})}));
 function tile(it,k,larg){const f=Math.max(1,it.f);const ph=F[it.s];
   const fr=Array.from({length:f},()=>ph?`<img src="${ph}" alt="">`:`<span class="pk" style="background:${corMarca(it.m)}">${esc(it.m)}</span>`).join('');
-  return `<button class="it" style="flex:0 0 ${larg}%" data-k="${k}" aria-label="${k}. ${esc(it.n)}"><span class="fr">${fr}</span><span class="ac a-${it.a}"></span><span class="nu a-${it.a}">${k}</span></button>`}
+  return `<button class="it" style="flex:0 0 ${larg}%" data-k="${k}" data-s="${it.s}" aria-label="${k}. ${esc(it.n)}"><span class="fr">${fr}</span><span class="ac a-${it.a}"></span><span class="nu a-${it.a}">${k}</span></button>`}
 function miniMapa(si){const st=ST[si];const m=MV[st.mi];const r=retangulos(m,st.gr?null:st.bi)[0];
   return `<div class="minimapa"><svg viewBox="${P.x0} ${P.y0} ${P.x1-P.x0} ${P.y1-P.y0}" aria-label="Onde fica este módulo"><image href="${PLANTA}" x="${P.x0}" y="${P.y0}" width="${P.x1-P.x0}" height="${P.y1-P.y0}" preserveAspectRatio="none" opacity=".55"/>
     <rect x="${r.x-.12}" y="${r.y-.12}" width="${r.w+.24}" height="${r.h+.24}" fill="#CA942A" fill-opacity=".85" stroke="#461D17" stroke-width=".06" rx=".06"/><circle cx="${r.x+r.w/2}" cy="${r.y+r.h/2}" r=".45" fill="none" stroke="#CA942A" stroke-width=".08"/></svg></div>`}
@@ -448,7 +475,7 @@ function desenha(){
       ${stt.montado?'<div class="feito">Módulo pronto. Muito bem!</div>':''}</div>`;
   const prox=`<div class="prox"><button id="ant2" ${cur===0?'disabled':''}>‹ Anterior</button><button class="go" id="seg2" ${cur===ST.length-1?'disabled':''}>${cur<ST.length-1?'Próximo módulo ›':'Fim da montagem'}</button></div>`;
   if(st.gr){
-    const t=m.tubos.map((x,k)=>`<div style="background:${FAM[x.fam]||'#8C6A55'}">${F['g'+x.s]?`<img src="${F['g'+x.s]}" alt="">`:''}<span>${m.k0+k+1}. ${esc(x.n)}</span><small>${esc(x.fam)}${x.e>0?'':' · pedido'}</small></div>`).join('');
+    const t=m.tubos.map((x,k)=>`<div data-s="${x.s}" style="background:${FAM[x.fam]||'#8C6A55'}">${F['g'+x.s]?`<img src="${F['g'+x.s]}" alt="">`:''}<span>${m.k0+k+1}. ${esc(x.n)}</span><small>${esc(x.fam)}${x.e>0?'':' · pedido'}</small></div>`).join('');
     p.innerHTML=`<div class="mod"><div style="display:grid;gap:12px;min-width:0">${cab}${miniMapa(cur)}<p class="sub">${esc(m.nota)} Na ordem, por família: castanhas e frutas secas na altura dos olhos.</p>
       <div class="leg">${Object.entries(FAM).map(([k,v])=>`<span><i class="dot" style="background:${v}"></i>${esc(k)}</span>`).join('')}</div><div class="tubos">${t}</div></div>
       <div style="display:grid;gap:12px;min-width:0">${checks('Limpei os potes e os dispensers','Coloquei na ordem, com etiqueta de preço','Placa de granel visível da porta e potinho de prova')}${prox}</div></div>`;
@@ -473,6 +500,7 @@ function desenha(){
     $$('.it,.ln li',p).forEach(el=>el.addEventListener('click',()=>{const x=itens.find(i=>i.k===+el.dataset.k);if(x)abre({it:x.it,n:x.n,rot:x.rot,setor:x.setor,si:cur})}));
   }
   $('#ant').onclick=()=>anda(-1);$('#seg').onclick=()=>anda(1);$('#ant2').onclick=()=>anda(-1);$('#seg2').onclick=()=>anda(1);
+  if(ACHAR){const el=p.querySelector(`[data-s="${ACHAR}"]`);if(el){el.classList.add('achado-pisca');setTimeout(()=>el.scrollIntoView({block:'center',behavior:'smooth'}),180)}}
   [['c1','limpo'],['c2','montado'],['c3','foto']].forEach(([id,campo])=>$('#'+id).addEventListener('change',e=>{EST[key]=Object.assign({},EST[key],{[campo]:e.target.checked});salva();progresso();if(campo==='montado')desenha()}));
   progresso();
 }
@@ -582,15 +610,48 @@ grupos(G.tirar,'#lTirar','p');grupos(G.guardar,'#lGuardar','g');
 // ---------- números ----------
 const R_=G.resumo;
 $('#numeros').innerHTML=[[ST.length,'módulos para montar','#7C381F'],[R_.plano,'produtos no planograma','#596D49'],[R_.pedir,'chegam no pedido','#CA942A'],[R_.tirar,'saem da gôndola','#461D17']].map(([v,t,c])=>`<div style="--k:${c}"><b>${num(v)}</b>${t}</div>`).join('');
-// ---------- busca ----------
+// ---------- achar produto: móvel, nível, posição e o desenho marcando o lugar ----------
+let ACHAR=null;
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-$('#q').addEventListener('input',e=>{const q=norm(e.target.value.trim());if(q.length<2){$('#res').innerHTML='';return}
-  const r=IDX.filter(x=>norm(x.it.n+' '+x.it.m+' '+x.it.s).includes(q)).slice(0,40);
-  $('#res').innerHTML=r.length?r.map((x,i)=>{const st=ST[x.si];const onde=x.setor==='Granel'?`${MV[st.mi].nome} · pote ${x.tubo}`:`${nomeSt(st)} · nível ${x.n}`;const ph=F[x.it.s]||F['g'+x.it.s];
-    return `<button data-r="${i}">${ph?`<img src="${ph}" alt="">`:`<span class="ph0" style="background:${corMarca(x.it.m)}"></span>`}<span><b>${esc(x.it.n)}</b><small>${esc(onde)} · ${(ACAO[x.it.a]||ACAO.tem)[0]}</small></span></button>`}).join('')
-    :'<p class="sub">Não está no planograma. Se tem na loja, veja a aba "Tirar da gôndola".</p>';
-  $$('#res button').forEach(b=>b.addEventListener('click',()=>{const x=r[+b.dataset.r];abreSt(x.si);abre(x)}));
-});
+const LOC=[];ST.forEach((st,si)=>{const m=MV[st.mi];
+  if(st.gr){m.tubos.forEach((t,k)=>LOC.push({si,gr:true,tubo:m.k0+k+1,pos:k+1,ntubos:m.tubos.length,it:{s:t.s,n:t.n,m:'A granel',a:t.e>0?'tem':'pedir',f:1}}));return}
+  const b=m.bays[st.bi];const W=b.reduce((a,sg)=>a+sg.w,0);
+  [1,2,3,4,5,6].forEach(n=>{let x0=0,ordem=0;b.forEach(sg=>{const nv=sg.nv.find(v=>v.n===n);let xx=x0;
+    (nv?nv.it:[]).forEach(it=>{const lw=it.w*Math.max(1,it.f);ordem++;LOC.push({si,n,it,setor:sg.c,rot:nv.r,x:xx/W,wx:lw/W,ordem,niv:m.niv});xx+=lw});x0+=sg.w})})});
+const TXT=LOC.map(l=>norm(`${l.it.n} ${l.it.m} ${l.it.s} ${l.setor||'granel'} ${l.rot||''}`));
+const TIRAR=[...(G.tirar||[]).map(x=>Object.assign({tipo:'p'},x)),...(G.guardar||[]).map(x=>Object.assign({tipo:'g'},x))];
+const ordinal=k=>`${k}º`;
+function mest(l){ // estante em miniatura: a prateleira do produto em amarelo e o lugar dele marcado
+  const rows=[];if(l.niv===7)rows.push('<div><em>7</em></div>');
+  for(let n=1;n<=6;n++)rows.push(`<div class="${n===l.n?'alvo':''}"><em>${n}</em>${n===l.n?`<i style="left:${(l.x*100).toFixed(1)}%;width:${Math.max(5,l.wx*100).toFixed(1)}%"></i>`:''}</div>`);
+  return `<div class="mest" aria-hidden="true">${rows.join('')}</div>`}
+function cartaoAchado(s,ls){
+  const it=ls[0].it,ph=F[it.s]||F['g'+it.s],a=ACAO[it.a]||ACAO.tem,cor=it.a==='tem'?'var(--tem)':it.a==='novo'?'var(--novo)':'var(--pedir)';
+  const lugares=ls.map(l=>{const st=ST[l.si];
+    if(l.gr)return `<div class="lugar"><div class="onde"><b>${esc(MV[st.mi].nome)}</b><span class="nvl">Pote ${l.tubo} · ${ordinal(l.pos)} da esquerda</span><span>Granel, na parede do lado direito de quem entra</span></div>${miniMapa(l.si)}<div></div>
+      <button class="ver2" data-si="${l.si}" data-s="${s}"><svg class="ic"><use href="#i-olho"/></svg>Ver no granel</button></div>`;
+    const ponta=MV[st.mi].grupo==='ponta';
+    return `<div class="lugar"><div class="onde"><b>${esc(nomeSt(st))}</b><span class="nvl">Nível ${l.n} (${NIV[l.n].toLowerCase()}) · ${ordinal(l.ordem)} produto da esquerda</span>
+      <span>${esc(l.rot||l.setor)}${l.it.f>1?` · ${l.it.f} frentes`:' · 1 frente'}${ponta?' · segundo ponto da marca':''}</span></div>${miniMapa(l.si)}${mest(l)}
+      <button class="ver2" data-si="${l.si}" data-s="${s}"><svg class="ic"><use href="#i-olho"/></svg>Ver na gôndola</button></div>`}).join('');
+  return `<article class="achado"><div class="ah">${ph?`<img src="${ph}" alt="">`:`<span class="ph0" style="background:${corMarca(it.m)}"></span>`}
+    <div><small>${esc(it.m)} · código ${it.s}</small><b>${esc(it.n)}</b><span class="tg" style="background:${cor}">${a[0]}</span></div></div>${lugares}</article>`}
+function busca(qbruto,alvo,limite){
+  const el=$(alvo);const q=norm(qbruto.trim());if(q.length<2){el.innerHTML='';return}
+  const pal=q.split(/\s+/).filter(Boolean);const por=new Map();
+  LOC.forEach((l,i)=>{if(pal.every(w=>TXT[i].includes(w))){const k=String(l.it.s);if(!por.has(k))por.set(k,[]);por.get(k).push(l)}});
+  let grupos=[...por.entries()].sort((a,b)=>{const na=norm(a[1][0].it.n),nb=norm(b[1][0].it.n);return (na.startsWith(pal[0])?0:1)-(nb.startsWith(pal[0])?0:1)||na.localeCompare(nb)});
+  const tot=grupos.length;grupos=grupos.slice(0,limite);
+  const fora=TIRAR.filter(x=>pal.every(w=>norm(`${x.n} ${x.m} ${x.s||''}`).includes(w))).slice(0,6);
+  let h=grupos.map(([s,ls])=>cartaoAchado(s,ls)).join('');
+  if(tot>limite)h+=`<p class="sub">Mais ${tot-limite} produtos. Digite mais uma palavra para achar.</p>`;
+  if(fora.length)h+=`<div class="fora-pl"><b>${grupos.length?'Também na loja, fora do desenho:':'Não está no planograma.'}</b> ${fora.map(x=>`${esc(x.n)} (${x.tipo==='p'?'parado: vai para a mesa de oferta ou transferência':'guardar no estoque'})`).join('; ')}.</div>`;
+  if(!h)h='<p class="sub">Nenhum produto com esse nome. Tente só a marca ou uma palavra do nome.</p>';
+  el.innerHTML=`<div class="achados">${h}</div>`;
+  $$('.ver2',el).forEach(b=>b.addEventListener('click',()=>{ACHAR=b.dataset.s;abreSt(+b.dataset.si);setTimeout(()=>{ACHAR=null},4000)}));
+}
+$('#q').addEventListener('input',e=>busca(e.target.value,'#res',30));
+$('#q0').addEventListener('input',e=>busca(e.target.value,'#res0',6));
 desenhaPlanta();mostra(location.hash.slice(1)||'loja');progresso();
 })();
 </script>
