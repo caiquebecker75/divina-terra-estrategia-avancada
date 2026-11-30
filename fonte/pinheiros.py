@@ -80,6 +80,8 @@ NUC = {c_: {s_ for s_ in v_ if ABR.get(s_, {}).get('papel') == 'Essencial'} for 
 nuc_all = set().union(*NUC.values())
 # núcleo que Pinheiros ainda não vende: entra com a venda média de uma loja da rede, para o motor posicionar
 falta = [s for s in nuc_all if s not in set(x.sku.astype(int))]
+SUGERIDOS = [58730, 70456]  # análise de 29/11: Yosen vitamina E (saúde da mulher) e Serenzo (calma)
+falta += [s for s in SUGERIDOS if s not in set(x.sku.astype(int)) and s not in falta]
 outras = d[d.sku.astype(int).isin(falta)]
 med = outras.groupby('sku').agg(valor=('valor', 'sum'), qtd=('qtd', 'sum'), lojas=('loja', 'nunique')).reset_index()
 fz = []
@@ -159,45 +161,25 @@ for rodada in range(2):
     if sobra >= .5: M['Gourmet'] = M.get('Gourmet', 0) + sobra
 cats = monta_plano(M); N_LOCAL = preenche_local(cats)
 AJUSTE = {c_: (M0.get(c_, 0), M[c_]) for c_ in M if M0.get(c_, 0) != M[c_]}
-# ---------- os móveis reais de Pinheiros (planta R00 de 02/01/2026, folha 02/11, conferida com as fotos da visita de 14/10) ----------
-# Metros: X da fachada (vitrine) para o fundo da loja; Y da parede de suplementos (esquerda de quem entra) para a parede do granel.
-# Cada módulo leva a largura útil real (largura do móvel menos 4 cm de montante). Destino no fundo, rotina no caminho.
-def mv(id_, nome, grupo, x0, x1, y0, y1, bays, alt=1.6, niv=6, olha='', nota=''):
-    return dict(id=id_, nome=nome, grupo=grupo, x0=x0, x1=x1, y0=y0, y1=y1, bays=bays, alt=alt, niv=niv, olha=olha, nota=nota)
-PS = [(0.63, 1.43), (1.43, 2.23), (2.23, 3.33), (3.33, 4.43), (4.43, 5.53), (5.53, 6.63), (6.63, 7.73), (7.73, 8.71)]
-SUP = [[('Vitaminas', 76)], [('Ômegas', 76)], [('Colágeno', 53), ('Imunidade', 53)], [('Creatina', 106)], [('Proteínas', 106)], [('Proteínas', 106)], [('Proteínas', 106)], [('Proteínas', 94)]]
-MOVEIS = [mv(f'S{k + 1}', f'Parede de suplementos · módulo {k + 1}', 'parede', a, b, 0.0, 0.32, [SUP[k]], alt=2.2, niv=7, olha='y+',
-             nota='Módulo de parede de 7 níveis: o 7º, no alto, fica só para estoque aéreo e placa do setor.') for k, (a, b) in enumerate(PS)]
-GON = [('1', 1.58, 3.39, [[('Peso', 86)], [('Cafés funcionais', 86)]], [[('Barras e snacks', 86)], [('Barras e snacks', 86)]]),
-       ('2', 4.24, 5.54, [[('Performance', 126)]], [[('Barras e snacks', 126)]]),
-       ('3', 5.54, 7.34, [[('Performance', 86)], [('Performance', 86)]], [[('Sem Glúten', 86)], [('Sem Glúten', 86)]]),
-       ('4', 8.19, 9.49, [[('Proteínas', 126)]], [[('Sem Glúten', 126)]])]
-for g, a, b, A, B_ in GON:
-    MOVEIS.append(mv(f'G{g}A', f'Gôndola {g} · lado da parede', 'gondola', a, b, 1.56, 1.955, A, olha='y-', nota='Lado virado para a parede de suplementos. Na gôndola, o nível 1 é o topo.'))
-    MOVEIS.append(mv(f'G{g}B', f'Gôndola {g} · lado do balcão', 'gondola', a, b, 1.955, 2.35, B_, olha='y+', nota='Lado virado para o balcão da balança e o granel. Na gôndola, o nível 1 é o topo.'))
-FUNDO = [(0.0, 0.95, [('Longevidade', 91)]), (0.95, 1.90, [('Intestino', 91)]), (1.90, 2.85, [('Bem-Estar', 91)])]
-for k, (a, b, bay) in enumerate(FUNDO):
-    MOVEIS.append(mv(f'E{k + 1}', f'Parede de encapsulados · módulo {k + 1}', 'fundo', 13.87, 14.17, a, b, [bay], alt=2.0, olha='x-',
-                     nota='Parede do fundo, ao lado do caixa: cápsulas e frascos de uso diário.'))
-MOVEIS.append(mv('C1', 'Chás', 'direita', 5.81, 7.04, 6.09, 6.39, [[('Chás', 119)]], alt=2.0, olha='y-', nota='Painel do lado direito: caixinhas nas prateleiras e sachês na gancheira.'))
-for k, (a, b) in enumerate([(7.04, 7.99), (7.99, 8.94), (8.94, 9.89)]):
-    MOVEIS.append(mv(f'R{k + 1}', f'Gourmet · módulo {k + 1}', 'direita', a, b, 6.09, 6.39, [[('Gourmet', 91)]], alt=2.0, olha='y-',
-                     nota='Onde ficavam as farinhas, perto das mesas: o Gourmet de quem senta para o café.'))
-# planograma de cada setor nos módulos reais, na ordem dos móveis
-ordem_mod = {}
-for m_ in MOVEIS:
-    for bi, bay in enumerate(m_['bays']):
-        for si, (cat, wcm) in enumerate(bay): ordem_mod.setdefault(cat, []).append((m_['id'], bi, si, wcm))
-MF = {c_: len(v_) for c_, v_ in ordem_mod.items()}
-cats_f = {}
-for cat, lst_ in ordem_mod.items():
-    y = PL._linhas(xp, cat, MF)
-    if y.empty: continue
-    cc = PL.escolher(y, cat, len(lst_), NUC.get(cat), larg_in=[w_ for *_, w_ in lst_]); cc['larg'] = [w_ for *_, w_ in lst_]; cc['onde'] = lst_
-    cats_f[cat] = cc
-cats_f['Granel'] = cats['Granel']
-M = {c_: round(sum(cc['larg']) / PL.UTIL, 1) if cc.get('larg') else cc.get('f', 0) for c_, cc in cats_f.items()}
-cats = cats_f; N_LOCAL = preenche_local(cats)
+# ---------- universo para o planograma por regras de exposição (fonte/pinheiros_merch.py, versão de 29/11/2026) ----------
+plano_antigo = {q['sku'] for cc in cats.values() if 'niveis' in cc for n in cc['niveis'] for m in n['mods'] for q in m}
+xs_ = xp.assign(sku=xp.sku.astype(int))
+pool = xs_.groupby('sku').agg(desc=('desc', 'first'), marca=('marca', 'first'), v11=('valor', 'sum'), q11=('qtd', 'sum')).join(
+    xs_[xs_.mes3.fillna(False).astype(bool)].groupby('sku').agg(v3=('valor', 'sum'), q3=('qtd', 'sum'))).fillna({'v3': 0, 'q3': 0})
+pool['setor'] = pool.index.map(lambda s_: cls.setor.get(s_)); pool['prat'] = pool.index.map(lambda s_: cls.prateleira.get(s_))
+est_ = u.dropna(subset=['sku']).assign(sku=lambda t: t.sku.astype(int)).groupby('sku').estoque.sum()
+pool['est'] = pool.index.map(lambda s_: float(est_.get(s_, 0))); pool['nuc'] = pool.index.isin(falta); pool['antigo'] = pool.index.isin(plano_antigo)
+pool['preco'] = [(v_ / q_) if q_ > 0 else pm_rede.get(s_) for s_, v_, q_ in zip(pool.index, pool.v11, pool.q11)]
+pool = pool[(pool.v3 > 0) | pool.antigo | pool.nuc]
+pool = pool[~pool.setor.isin(FORA | {'Granel'}) & ~pool.setor.fillna('').str.contains('Geladeira') & pool.setor.notna() & ~pool.desc.str.contains(PL.EXC) & ~pool.index.isin(PL.REGIONAL)]
+rede_marca = d.assign(sku=d.sku.astype(int)).assign(setor=lambda t: t.sku.map(cls.setor)).groupby(['setor', 'marca']).valor.sum()
+pool.to_pickle(R / 'analise/pinheiros_pool.pkl'); rede_marca.to_pickle(R / 'analise/rede_marca_setor.pkl')
+print('universo do planograma:', len(pool), 'produtos')
+# ---------- planograma por regras de exposição (fonte/pinheiros_merch.py), depois da análise de gôndolas da rede (29/11/2026) ----------
+import pinheiros_merch as PMR
+MOVEIS, cats_m, FORA_M, LOG_M, TM = PMR.monta(pool, rede_marca, PL)
+cats_m['Granel'] = cats['Granel']; cats = cats_m; N_LOCAL = 0
+M = {c_: round(sum(cc['larg']) / PL.UTIL, 1) for c_, cc in cats.items() if cc.get('larg')}
 RP = {'PIN': {'modulos': M, 'cats': cats}}
 
 pos = {}
@@ -208,8 +190,10 @@ for cat, cc in cats.items():
     NOME_MV = {m_['id']: m_['nome'] for m_ in MOVEIS}
     for n in cc['niveis']:
         for mi, m in enumerate(n['mods'], 1):
+            if not m: continue
             onde_ = NOME_MV[cc['onde'][mi - 1][0]] + (f' (módulo {cc["onde"][mi - 1][1] + 1})' if len([o for o in cc['onde'] if o[0] == cc['onde'][mi - 1][0]]) > 1 else '') if cc.get('onde') else f'Módulo {mi}'
-            for q in m: pos[q['sku']] = (cat, onde_, f'Nível {n["n"]} · {PH.NIV[n["n"]]}', q['f'])
+            for q in m:
+                if not q.get('dup'): pos[q['sku']] = (cat, onde_, f'Nível {n["n"]} · {PH.NIV[n["n"]]}', q['f'])
 u['planograma'] = u.sku.map(lambda s: pos[int(s)][0] if pd.notna(s) and int(s) in pos else '')
 u['lugar'] = u.sku.map(lambda s: f'{pos[int(s)][1]} · {pos[int(s)][2]}' if pd.notna(s) and int(s) in pos else '')
 u['frentes'] = u.sku.map(lambda s: pos[int(s)][3] if pd.notna(s) and int(s) in pos else None)
@@ -391,7 +375,7 @@ def item_guia(q):
     es = float(r_.estoque.iloc[0]) if len(r_) else 0.0
     ac = 'novo' if s_ in set(inc) else ('tem' if es > 0 else 'pedir')
     pq = P[P.SKU == s_].Pedir; pq = int(pq.iloc[0]) if len(pq) else 0
-    return dict(s=int(s_), n=q['nome'], m=q['mc'], f=int(q['f']), w=float(q['w']), a=ac, l=bool(q.get('loc')), e=round(es, 2), p=pq,
+    return dict(s=int(s_), n=q['nome'], m=q['mc'], f=int(q['f']), w=float(q['w']), a=ac, l=bool(q.get('loc')), d=bool(q.get('dup')), e=round(es, 2), p=pq,
                 pr=[q.get('pmin'), q.get('pmax')], b=q.get('band', ''))
 moveis_g = []
 for m_ in MOVEIS:
@@ -417,8 +401,8 @@ for gid, gnome, a_, b_, c_, d_, n_ in GRM:
                          nota='Granel de hoje: nenhum pote sai do lugar. Placa de granel visível da porta e potinho de prova.', tubos=granel_g[k0:k0 + n_], k0=k0))
     k0 += n_
 # o resto da loja, para o mapa e a vista em 3D
-OBJ = [dict(t='vitrine', n='Vitrine', x0=0.0, x1=0.3, y0=0.3, y1=1.5), dict(t='porta', n='Entrada', x0=0.0, x1=0.3, y0=1.5, y1=2.6),
-       dict(t='vitrine', n='Vitrine', x0=0.0, x1=0.3, y0=3.37, y1=5.37),
+OBJ = [dict(t='vitrine', n='Vitrine', x0=0.0, x1=0.3, y0=0.21, y1=1.95), dict(t='vitrine', n='Vitrine', x0=0.0, x1=0.3, y0=2.05, y1=4.33),
+       dict(t='porta', n='Entrada', x0=0.0, x1=0.3, y0=4.44, y1=5.64),
        dict(t='kombucha', n='Kombucha', x0=2.2, x1=2.98, y0=3.78, y1=4.73), dict(t='balcao', n='Balança e moinho', x0=3.6, x1=4.0, y0=3.82, y1=4.55),
        dict(t='balcao', n='Balcão do granel', x0=4.0, x1=6.42, y0=3.82, y1=4.55), dict(t='balcao', n='Expositor', x0=6.48, x1=7.44, y0=3.86, y1=4.36),
        dict(t='frio', n='Freezer', x0=9.0, x1=10.3, y0=0.0, y1=0.63), dict(t='caixa', n='Caixa', x0=10.63, x1=12.66, y0=1.12, y1=1.81),
@@ -426,9 +410,9 @@ OBJ = [dict(t='vitrine', n='Vitrine', x0=0.0, x1=0.3, y0=0.3, y1=1.5), dict(t='p
        dict(t='mesa', n='', x0=10.57, x1=11.14, y0=3.42, y1=3.99), dict(t='mesa', n='', x0=12.0, x1=13.17, y0=3.42, y1=3.99),
        dict(t='mesa', n='', x0=10.57, x1=11.14, y0=5.18, y1=5.74), dict(t='mesa', n='', x0=12.0, x1=13.17, y0=5.18, y1=5.74),
        dict(t='cafe', n='Balcão do café', x0=10.47, x1=13.27, y0=5.84, y1=6.34), dict(t='mesames', n='Mesa do mês, em teste', x0=8.3, x1=9.5, y0=3.5, y1=4.6)]
-for g, a_, b_, *_ in GON:
-    for xx, lado in ((a_, 'frente'), (b_, 'fundo')):
-        OBJ.append(dict(t='ponta', n=f'Ponta da gôndola {g}', x0=xx - .18 if lado == 'frente' else xx, x1=xx if lado == 'frente' else xx + .18, y0=1.56, y1=2.35))
+# pontas sem móvel no planograma: a da entrada (tema do mês, calendário de vitrines) e as do fundo das gôndolas
+for nm_, a_, b_ in (('Ponta do mês · gôndola 1', 1.40, 1.58), ('Ponta do fundo · gôndola 1', 3.39, 3.57), ('Ponta do fundo · gôndola 3', 7.34, 7.52), ('Ponta do fundo · gôndola 4', 9.49, 9.67)):
+    OBJ.append(dict(t='ponta', n=nm_, x0=a_, x1=b_, y0=1.56, y1=2.35))
 tirar = u[u.acao.str.startswith('Parado') & (u.estoque > 0)].sort_values(['setor', 'desc'])
 guardar = u[(u.acao == 'Fora do planograma: reduz ou sai aos poucos') & (u.estoque > 0)].sort_values(['setor', 'desc'])
 lst = lambda t: [dict(s=(int(r_.sku) if pd.notna(r_.sku) else None), n=str(r_.desc).title(), m=str(r_.marca).title() if pd.notna(r_.marca) else '', st=str(r_.setor), e=float(r_.estoque)) for r_ in t.itertuples()]
@@ -438,4 +422,6 @@ guia = dict(moveis=moveis_g, obj=OBJ, granel=granel_g, tirar=lst(tirar), guardar
 (R / 'analise/pinheiros_guia.json').write_text(json.dumps(guia, ensure_ascii=False))
 print('guia:', len(moveis_g), 'móveis', sum(len(m_['bays']) for m_ in moveis_g if m_['grupo'] != 'granel'), 'módulos', 'granel', len(granel_g), 'tirar', len(tirar), 'guardar', len(guardar))
 print(rs.round(0).to_string()); print('no planograma:', len(pos), '| incorpora:', len(inc))
-for c_, (o_, nf_, n_) in ocupacao(M, cats).items(): print(f'  {c_:18s} {round(sum(cats[c_]["larg"])):4d} cm/nível  ocupação {o_*100:5.1f}%  fora {nf_}')
+for l_ in LOG_M:
+    if l_[2] < l_[1]: print('  não coube:', l_)
+print('fora do planograma (vende, sem lugar):', len(FORA_M), FORA_M.grp.value_counts().to_dict())

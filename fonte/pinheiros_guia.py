@@ -32,6 +32,115 @@ for m in G['moveis']:  # foto do produto solto nos potes do granel
         if f.exists(): fotos['g' + str(t['s'])] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
 fonte = 'data:font/ttf;base64,' + base64.b64encode((R / 'assets/fontes/GeneralSans-Variable.ttf').read_bytes()).decode()
 G['planta'] = dict(x0=MX0, x1=MX1, y0=MY0, y1=MY1)
+# Resposta ponto a ponto à análise de gôndolas da Divina Terra (Analise_Gondolas.docx, 29/11/2026). Cada bloco: módulo, título e pares (apontamento, o que fizemos).
+AJUSTES = [
+ (None, 0, 'Pontos gerais', [
+  ('Onde ficam as blocagens de Essential, Vitafor, Caffeine e Pura Vida?', 'Cada marca virou um bloco dentro da categoria. Na proteína, Essential tem o módulo 5 da parede, True Source o 6, e Puravida, Equaliv e Vitafor dividem o 7 em faixas. A Caffeine Army ocupa sozinha o módulo 2 da gôndola 1, com a Sublyme no topo. Puravida fica junta em cada categoria (whey no topo do módulo 7, Blue Calm e magnésio no Bem-Estar). E, pelo contrato de dupla exposição, Essential e Vitafor ganharam um segundo ponto: a ponta da gôndola 2 é Essential e a da gôndola 4 é Vitafor, com os 14 mais vendidos de cada marca.'),
+  ('Mesa do mês: não seria um diferencial? Por que ficou no fundo?', 'É um diferencial, e por isso fica onde o cliente para. A porta de Pinheiros fica do lado do granel, e a mesa está no vão central, no fim do corredor do granel, a uns 8 m da porta: é o caminho de quem entra e o único espaço com circulação livre em volta. Na visita, os clientes já paravam ali, perto do café. Perto da porta, a mesa fecharia a passagem entre a gôndola 1 e o kombucha. O tema do mês aparece logo na entrada, nas vitrines e na ponta da gôndola 1. Se a rede quiser testar a mesa mais à frente, o lugar é o canto entre a vitrine da direita e o kombucha, desde que fiquem pelo menos 0,90 m livres em volta.'),
+ ]),
+ ('S1', 0, 'Parede, módulo 1: vitaminas', [
+  ('Vfort Ultra está no meio dos multivitamínicos (é pré-treino).', 'Foi para o pré-treino (gôndola 2, lado da parede, nível 4).'),
+  ('Vitamina D espalhada pelo módulo (linhas 1, 4 e 6).', 'Toda vitamina D agora fica junta nos níveis 3 e 4, na altura dos olhos: gotas, cápsulas e D3 + K2, de todas as marcas.'),
+  ('Guardian é para intestino, não é multivitamínico.', 'Foi para o Intestino (encapsulados, módulo 2, nível 5).'),
+  ('Agrupar os ativos, independentemente de serem isolados.', 'O módulo ficou por ativo: níveis 1 e 2 vitamina B e vitamina C; 3 e 4 vitamina D; 5 multivitamínicos e minerais; 6 minerais e a linha infantil.'),
+ ]),
+ ('S2', 0, 'Parede, módulo 2: ômegas', [
+  ('Ômega na linha 1 e na linha 3, separados.', 'Ômega 3 agora ocupa os níveis 1 a 4 seguidos, com Essential e Vitafor na altura dos olhos.'),
+  ('Agrupar CoQ10.', 'Coenzima Q10 junta nos níveis 5 e 6.'),
+  ('Linha 6: óleos vegetais são alimento.', 'O óleo de semente de abóbora saiu dos suplementos e foi para os óleos do Gourmet (módulo 2, nível 5).'),
+  ('Categoria sem volume de itens: agrupar com vitaminas.', 'A prateleira de fontes vegetais tinha só esse óleo. Sem ele, o módulo ficou com ômega e coenzima, colado nas vitaminas: os módulos 1 e 2 formam um bloco só de vitaminas e ômegas.'),
+ ]),
+ ('S3', 0, 'Parede, módulo 3: colágeno, beleza e saúde da mulher', [
+  ('Retirar o pão de mel da gôndola.', 'Saiu: foi para os doces sem glúten (gôndola 3, lado do balcão, módulo 2).'),
+  ('Retirar o mel da gôndola.', 'Saiu: os méis foram para o Gourmet (módulo 1, nível 4).'),
+  ('Sublyme: blocar com os itens da Caffeine.', 'Foi para o módulo da Caffeine Army (gôndola 1, lado da parede, módulo 2, nível 1).'),
+  ('Temos produto para executar a gôndola de imunidade? Sugestão: juntar com intestino.', 'Temos 22 produtos (NAC, própolis, colostro, Immune+, moringa, spirulina, resveratrol, quercetina). A Imunidade saiu da parede e virou o módulo 1 dos encapsulados, colada no Intestino, como vocês sugeriram. Este módulo ficou com colágeno e beleza, colágeno articular e saúde da mulher e do homem.'),
+ ]),
+ ('S4', 0, 'Parede, módulo 4: creatina', [
+  ('Creatinas sem fundamentação de preço e ticket, misturadas por valor e curva.', 'Agora seguem a curva que vocês passaram, da esquerda para a direita: nível 4 (olhos) Essential, Vitafor e Nutrify; nível 5 Puravida, Vivea e as demais.'),
+  ('Dux, de pior margem, no meio da gôndola.', 'Dux foi para o rodapé (nível 6).'),
+  ('Gomas: produto de indulgência, na altura dos olhos?', 'Sim: as gomas ficam nos níveis 2 e 3, no olhar e na mão.'),
+  ('Agrupar sachês e monodoses.', 'Sachês e potes pequenos (3 g, 30 unidades, 90 e 100 g) juntos no nível 1.'),
+ ]),
+ ('S5', 0, 'Parede, módulos 5, 6 e 7: whey', [
+  ('Whey Dux no rodapé.', 'Feito: todo pote Dux está no rodapé dos módulos 5, 6 e 7.'),
+  ('Agrupar monodoses e levar o RTD para elas.', 'Todas as monodoses de proteína foram para um módulo só, o 8 da parede, inclusive a bebida pronta.'),
+  ('Vitafor: tirar do rodapé e juntar os sabores.', 'Vitafor está nos níveis 3 a 5 do módulo 7, cada linha (WPC, Whey Fort 3W, Isofort) com os sabores juntos.'),
+  ('True e Essential: agrupar cada marca.', 'Essential tem o módulo 5 inteiro e True Source o módulo 6 inteiro, com os potes menores em cima e os de 837 e 900 g embaixo.'),
+  ('Beef misturado com whey: deixar na linha 1 ou 6.', 'Beef saiu dos módulos de whey e ficou no nível 1 da gôndola 4, lado da parede.'),
+  ('Body Balance misturado com Dux e whey: agrupar todos os sabores.', 'Todos os potes Body Protein da Equaliv estão juntos no módulo 7 (níveis 2 e 3). Os sachês ficam nas monodoses.'),
+  ('Pouch Bold no rodapé; Selvs, de baixo giro, no rodapé.', 'Feito: Bold no rodapé do módulo 7; Selvs no rodapé da gôndola 4, com a proteína do colágeno.'),
+  ('Livestrong não é proteína: levar para aminoácidos.', 'Foi para pós-treino e aminoácidos (gôndola 3, lado da parede, módulo 2).'),
+  ('Retirar Essential do rodapé (curva A).', 'Feito: nenhum produto Essential ou Vitafor ficou no rodapé, em toda a loja.'),
+  ('Barra de proteína no meio do módulo 7.', 'Saiu: as barras ficam só na gôndola 1, lado do balcão.'),
+ ]),
+ ('S8', 0, 'Parede, módulo 8: monodoses', [
+  ('Beef de novo, whey misturado com colágeno, True de novo.', 'O módulo 8 agora é só de monodoses: whey nos níveis 1 a 3, veganas, colágeno e beef no 4 e no 5, Dux e bebida pronta embaixo. Os potes de colágeno e de beef foram para a gôndola 4.'),
+  ('Sachês em um único módulo.', 'Feito: todos os sachês de proteína estão aqui.'),
+  ('Agrupar as opções veganas.', 'Potes veganos juntos na gôndola 4, lado da parede (níveis 2 e 3); sachês veganos juntos no nível 4 deste módulo.'),
+ ]),
+ ('E1', 0, 'Encapsulados, módulo 1: imunidade', [
+  ('Pré-treino no módulo (Pre-Workout Dux e Exquenta).', 'Foram para o pré-treino (gôndola 2): Exquenta no nível 3, Dux no rodapé.'),
+  ('Se é saúde da mulher, pode ter colágeno, Simfort Femme e vitamina E.', 'A saúde da mulher foi para a parede, no módulo 3, ao lado do colágeno, com o Simfort Femme (que estava no intestino) e a vitamina E da Yosen, que entra no pedido.'),
+  ('Há praticamente só NAC, e NAC é imunidade. Se faltar produto, juntar com intestino.', 'Este módulo virou Imunidade: NAC nos níveis 1 e 2, própolis, colostro e defesa no 3 e no 4, antioxidantes no 5 e no 6. Fica colado no Intestino.'),
+ ]),
+ ('E2', 0, 'Encapsulados, módulo 2: intestino', [
+  ('Cúrcuma + ômega pode ficar em imunidade.', 'Feito: a Cúrcuma + Ômega da True foi para a Imunidade. As outras cúrcumas ficam aqui com as enzimas.'),
+ ]),
+ ('E3', 0, 'Encapsulados, módulo 3: bem-estar', [
+  ('Estimulantes que não combinam (Brain Up, Energyzer, Brainstorm, Focus).', 'Saíram: foram para Energia e foco, no topo da gôndola 1, lado da parede, módulo 1.'),
+  ('Achocolatado infantil fora do setor.', 'O Chocolito foi para o Gourmet, com granolas e cereais.'),
+  ('GABA (Pura Vida) pode entrar.', 'Já está: Blue Calm Gaba no nível 4, ao lado dos GABA da Now, da True e da Guday.'),
+  ('Serenzo (Nutrify) pode entrar.', 'Não achamos Serenzo da Nutrify na base da rede, só o Calm Balance Serenzo da Fontivia, com R$ 80 de venda em 11 meses e sem setor no cadastro. Se compras confirmar, entra no nível 6.'),
+  ('Pode-se adicionar complexo B.', 'O complexo B ficou nas vitaminas, para manter a regra de ativo junto. Se quiserem, colocamos uma frente extra aqui.'),
+ ]),
+ ('G1A', 0, 'Gôndola 1, lado da parede, módulo 1: peso e energia', [
+  ('Carbo gel na finalidade errada.', 'O Carbo Action Gengibre foi para os géis (gôndola 3, lado da parede, nível 2).'),
+  ('Subir os itens da Vivea.', 'O Slimfiber subiu para o nível 3, na altura dos olhos.'),
+  ('Mahta no rodapé; Essential fora do rodapé.', 'Feito: Mahta no nível 6 e Feel Complete subiu para o nível 2.'),
+  ('Linha 3: agrupar as marcas de TCM. Sugestão: agrupar os pré-treinos aqui.', 'TCM juntos no nível 2. Os pré-treinos ficaram todos juntos numa gôndola própria, a 2, lado da parede, com nitratos em cima, pré-treino nos olhos e Dux no rodapé: aqui não cabiam sem tirar produto. Este módulo ficou com peso, TCM e energia e foco.'),
+ ]),
+ ('G1A', 1, 'Gôndola 1, lado da parede, módulo 2: cafés funcionais', [
+  ('Ultracoffee no rodapé.', 'Feito: toda a linha Ultracoffee no nível 6.'),
+  ('Agrupar os sachês da Caffeine conforme instrução da marca.', 'Todos os sachês Supercoffee juntos no nível 2. Se a Caffeine Army mandar o guia de exposição, seguimos a ordem de sabores dela.'),
+  ('Agrupar por tamanho conforme instrução da marca.', 'Latas separadas por tamanho: 220 g no nível 3 e 380 g no nível 4.'),
+  ('Protein: levar pelo menos 1 frente ao setor de proteínas.', 'O Supercoffee Protein fica aqui (nível 5) e ganhou 1 frente na proteína (parede, módulo 7, nível 5).'),
+ ]),
+ ('G1B', 0, 'Gôndola 1, lado do balcão: barras', [
+  ('Manter só barra de proteína: há pote de whey e Mondz.', 'Saíram: o whey foi para proteínas e o Mondz para os chocolates (gôndola 4, lado do balcão).'),
+  ('Winstage e Pinc entregam a mesma função: deixar juntas.', 'Ficam juntas: Winstage no nível 4 e Pincbar logo abaixo, no nível 5.'),
+  ('Mais Pura proteica para snacks proteicos.', 'Popbites e Pipoca Pro Cookies foram para os snacks proteicos (gôndola 2, lado do balcão).'),
+  ('Tirar o whey e o chocolate do rodapé.', 'Feito.'),
+  ('Manter a linha da Bold toda agrupada.', 'As barras Bold ficam juntas nos níveis 1 a 3 dos dois módulos.'),
+  ('Winstage é curva A: fora do rodapé. Da mais cara para a mais barata, de cima para baixo.', 'As barras seguem o preço: das marcas mais caras (Essential, Protwins, Bold) em cima para as mais baratas embaixo. Winstage e Pincbar ficam nos níveis 4 e 5, nunca no rodapé; o rodapé ficou com as marcas de menor giro.'),
+ ]),
+ ('G2B', 0, 'Gôndola 2, lado do balcão: snacks proteicos', [
+  ('Barras na gôndola 1 e aqui snacks com proteína, alfajor e salgadinhos.', 'Feito: snacks proteicos e alfajor nos níveis 1 a 4, salgadinhos e chips nos níveis 5 e 6.'),
+  ('Retirar o whey Dux.', 'Saiu.'),
+ ]),
+ ('G3A', 0, 'Gôndola 3, lado da parede: performance', [
+  ('Liquidz: agrupar todos, e os géis também.', 'Todos os géis juntos nos níveis 2 e 3; todos os eletrólitos, com a Liquidz inteira, nos níveis 4 a 6.'),
+  ('Muscle Synergy não é pré-treino: é pós-treino.', 'Está no pós-treino e aminoácidos (módulo 2).'),
+  ('Granola e chá perdidos na gôndola.', 'A Granola na Garrafa foi para o Gourmet e o Blessy para os chás.'),
+ ]),
+ ('G3B', 0, 'Gôndola 3, lado do balcão: sem glúten', [
+  ('Módulo 1 sem proposta clara: chocolate, polvilho, creme de leite e molhos no rodapé, salgadinhos veganos.', 'O módulo 1 agora é só biscoitos e torradas sem glúten (níveis 1 a 4) e polvilho (níveis 5 e 6). Chocolates foram para a gôndola 4, molhos e tahine para o Gourmet, salgadinhos para a gôndola 2.'),
+  ('Leite condensado perdido no rodapé: junto com o creme de leite?', 'Sim: condensado de aveia, creme de aveia, creme e leite de coco juntos no nível 6 do módulo 2.'),
+  ('Barra de proteína perdida.', 'Saiu para as barras.'),
+ ]),
+ ('G4A', 0, 'Gôndola 4, lado da parede: proteínas especiais', [
+  ('Seria proteína vegana? Há whey e colágeno: a proposta não ficou clara.', 'Agora é o módulo das proteínas que não são whey: beef no nível 1, veganas nos níveis 2 e 3, colágeno nos 4 e 5 e Selvs no rodapé. Whey fica só na parede.'),
+ ]),
+ ('G4B', 0, 'Gôndola 4, lado do balcão: chocolates e doces', [
+  ('Irani é congelado: gôndola errada.', 'Os 9 produtos Irani saíram da gôndola: vão para o freezer ou saem do mix, se não houver espaço de frio.'),
+  ('Barra de proteína de novo; Chef Di em dois lugares.', 'Saíram. Os polvilhos Chef Di Serio estão todos juntos na gôndola 3, lado do balcão. Este lado da gôndola 4 virou o módulo de chocolates e doces.'),
+ ]),
+ (None, 0, 'Também corrigimos', [
+  ('Posição da porta no mapa.', 'A porta de Pinheiros fica do lado do granel, como na planta; o mapa e o calendário de vitrines foram corrigidos.'),
+  ('Medidas das vitrines.', 'Vitrine da esquerda com 1,80 m e da direita com 2,30 m, ao lado da porta.'),
+ ]),
+]
+G['ajustes'] = [dict(mod=m, bay=b, t=t, it=[list(x) for x in its]) for m, b, t, its in AJUSTES]
 def svg_uri(f, de=None, para=None):
     t = f.read_text()
     if de: t = t.replace(de, para)
@@ -232,6 +341,18 @@ details.grp summary small{color:var(--muted);font-weight:500;margin-left:auto}
 .folha dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}.folha dt{color:var(--muted)}.folha dd{margin:0;font-weight:500}
 .folha .fx{border:none;background:var(--aveia);border-radius:12px;padding:12px;font-weight:600}
 .veu{position:fixed;inset:0;z-index:35;background:rgba(20,12,9,.45)}
+/* ajustes */
+.aj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;align-items:start}
+.ajc{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:10px;box-shadow:0 1px 0 var(--line)}
+.ajc header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ajc h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.ajc .ver{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:99px;padding:7px 12px;background:var(--aveia);font-weight:600;font-size:13px}
+.ajc ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ajc li{display:grid;gap:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ajc li:first-child{border-top:none;padding-top:0}
+.ajc .q{margin:0;color:var(--muted);font-size:13.5px}
+.ajc .r{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.ajc .r .ic{width:17px;height:17px;color:var(--tem);flex:none;margin-top:2px}
 /* vitrines */
 .ano{display:grid;grid-template-columns:repeat(13,minmax(84px,1fr));gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
 .ano button{border:1px solid var(--line);border-top:6px solid var(--c);background:var(--card);border-radius:12px;padding:7px 9px 9px;text-align:left;display:grid;gap:2px;align-content:start}
@@ -309,7 +430,7 @@ details.grp summary small{color:var(--muted);font-weight:500;margin-left:auto}
   </div>
 </div></header>
 <nav class="tabs" aria-label="Partes do guia"><div class="w">
-  <a href="#loja" data-v="loja"><svg class="ic"><use href="#i-mapa"/></svg><span>Loja</span></a><a href="#montar" data-v="montar"><svg class="ic"><use href="#i-gondola"/></svg><span>Montar</span></a><a href="#vitrines" data-v="vitrines"><svg class="ic"><use href="#i-loja"/></svg><span>Vitrines</span></a><a href="#inicio" data-v="inicio"><svg class="ic"><use href="#i-livro"/></svg><span>Como montar</span></a>
+  <a href="#loja" data-v="loja"><svg class="ic"><use href="#i-mapa"/></svg><span>Loja</span></a><a href="#montar" data-v="montar"><svg class="ic"><use href="#i-gondola"/></svg><span>Montar</span></a><a href="#ajustes" data-v="ajustes"><svg class="ic"><use href="#i-check"/></svg><span>Ajustes</span></a><a href="#vitrines" data-v="vitrines"><svg class="ic"><use href="#i-loja"/></svg><span>Vitrines</span></a><a href="#inicio" data-v="inicio"><svg class="ic"><use href="#i-livro"/></svg><span>Como montar</span></a>
   <a href="#tirar" data-v="tirar"><svg class="ic"><use href="#i-pacote"/></svg><span>Tirar</span></a><a href="#pedido" data-v="pedido"><svg class="ic"><use href="#i-caminhao"/></svg><span>Pedido</span></a><a href="#buscar" data-v="buscar"><svg class="ic"><use href="#i-busca"/></svg><span>Onde vai?</span></a>
 </div></nav>
 <main><div class="w">
@@ -324,6 +445,13 @@ details.grp summary small{color:var(--muted);font-weight:500;margin-left:auto}
 <section class="v" id="v-montar" hidden>
   <div class="grupos" id="grupos" role="tablist" aria-label="Móveis da loja"></div>
   <div id="palco"></div>
+</section>
+
+<section class="v" id="v-ajustes" hidden>
+  <div class="sec"><span class="eb2"><svg class="ic"><use href="#i-check"/></svg>Versão de 29/11/2026 · análise de gôndolas da Divina Terra</span><h2 class="h2">O que mudou <em>em cada módulo</em></h2>
+  <p class="sub">Cada apontamento da análise, com o que fizemos no planograma. Toque em "Ver o módulo" para abrir o desenho.</p></div>
+  <div class="bigcards" id="ajNum"></div>
+  <div id="ajLista" class="aj"></div>
 </section>
 
 <section class="v" id="v-vitrines" hidden>
@@ -396,8 +524,9 @@ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const num=(v,c=0)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
 const NIV={1:'Alto',2:'Alto',3:'Olhos',4:'Olhos',5:'Mão',6:'Baixo'};
 const ACAO={tem:['Já tem na loja','Pegue no estoque e arrume aqui.'],pedir:['Chega no pedido','Deixe o espaço e a etiqueta. Quando chegar, coloque aqui.'],novo:['Novo na loja','Produto essencial da rede que a loja ainda não tinha. Chega no pedido.']};
-const COR={'Proteínas':'#7C381F','Creatina':'#A0482A','Vitaminas':'#C0673C','Ômegas':'#D08752','Colágeno':'#C98F78','Imunidade':'#A86E50','Bem-Estar':'#8C4F3A','Intestino':'#B07355','Longevidade':'#6E3B2A',
-  'Performance':'#596D49','Cafés funcionais':'#7E8F5C','Peso':'#95A97D','Barras e snacks':'#CA942A','Sem Glúten':'#AC834C','Gourmet':'#461D17','Chás':'#6B7E4E','Granel':'#8C6A55'};
+const COR={'Vitaminas':'#C0673C','Ômegas':'#D08752','Colágeno':'#C98F78','Creatina':'#A0482A','Proteínas':'#7C381F','Monodoses':'#9A4A2A','Proteínas veganas':'#6E3B2A',
+  'Peso e energia':'#95A97D','Cafés funcionais':'#7E8F5C','Pré-treino':'#4F6340','Performance':'#596D49','Barras':'#CA942A','Snacks proteicos':'#B07F22','Sem Glúten':'#AC834C','Chocolates':'#5A2A1E',
+  'Essential':'#3A3530','Vitafor':'#A8362B','Imunidade':'#A86E50','Intestino':'#B07355','Bem-Estar':'#8C4F3A','Chás':'#6B7E4E','Gourmet':'#461D17','Granel':'#8C6A55'};
 const FAM={'Castanhas e frutas secas':'#7C381F','Grãos, cereais e farinhas':'#9C8770','Sementes e temperos':'#596D49','Chás e snacks':'#B07F22'};
 const PAL=['#7C381F','#596D49','#AC834C','#461D17','#8C6A55','#6B7E4E','#9A4A2A','#B07F22'];
 const corMarca=m=>{let h=0;for(const c of String(m))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
@@ -405,7 +534,7 @@ const MV=G.moveis;
 // paradas na ordem do percurso: parede, gôndolas, encapsulados, lado direito
 const ST=[];MV.forEach((m,mi)=>{if(m.grupo==='granel')ST.push({mi,bi:0,gr:true});else m.bays.forEach((_,bi)=>ST.push({mi,bi}))});
 const GRUPOS=[['Parede de suplementos',m=>m.grupo==='parede'],['Gôndola 1',m=>m.id.startsWith('G1')],['Gôndola 2',m=>m.id.startsWith('G2')],['Gôndola 3',m=>m.id.startsWith('G3')],['Gôndola 4',m=>m.id.startsWith('G4')],
-  ['Encapsulados',m=>m.grupo==='fundo'],['Chás e Gourmet',m=>m.grupo==='direita'],['Granel',m=>m.grupo==='granel']];
+  ['Pontas de marca',m=>m.grupo==='ponta'],['Encapsulados',m=>m.grupo==='fundo'],['Chás e Gourmet',m=>m.grupo==='direita'],['Granel',m=>m.grupo==='granel']];
 const grupoDe=si=>GRUPOS.findIndex(([_,f])=>f(MV[ST[si].mi]));
 const setoresDe=st=>st.gr?['Granel']:[...new Set(MV[st.mi].bays[st.bi].map(s=>s.c))];
 const nomeSt=st=>{const m=MV[st.mi];return m.bays&&m.bays.length>1?`${m.nome}, módulo ${st.bi+1}`:m.nome};
@@ -424,8 +553,8 @@ function progresso(){
   $$('#grupos button').forEach((b,gi)=>{const sis=ST.map((_,si)=>si).filter(si=>grupoDe(si)===gi);const n=sis.filter(pronto).length;b.querySelector('small').textContent=`${n} de ${sis.length} prontos`;b.classList.toggle('ok',n===sis.length&&n>0)});
   desenhaPlanta();
 }
-const VIS=['loja','montar','vitrines','inicio','tirar','pedido','buscar'];
-function mostra(v){if(!VIS.includes(v))v='loja';document.body.classList.toggle('compacto',v!=='loja');VIS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='montar')desenha();if(v==='vitrines')desenhaV();}
+const VIS=['loja','montar','ajustes','vitrines','inicio','tirar','pedido','buscar'];
+function mostra(v){if(!VIS.includes(v))v='loja';document.body.classList.toggle('compacto',v!=='loja');VIS.forEach(x=>{$('#v-'+x).hidden=x!==v});$$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='montar')desenha();if(v==='vitrines')desenhaV();if(v==='ajustes')desenhaAj();}
 window.addEventListener('hashchange',()=>{mostra(location.hash.slice(1));window.scrollTo(0,0)});
 // ---------- legenda de setores ----------
 $('#legSet').innerHTML=Object.entries(COR).map(([k,v])=>`<span><i class="dot" style="background:${v}"></i>${esc(k)}</span>`).join('');
@@ -434,7 +563,7 @@ const P=G.planta;
 function retangulos(m,bi){ // retângulo de cada módulo dentro do móvel, na planta
   if(m.grupo==='granel'||!m.bays)return[{x:m.x0,y:m.y0,w:m.x1-m.x0,h:m.y1-m.y0}];
   const tot=m.bays.reduce((a,b)=>a+b.reduce((s,x)=>s+x.w,0),0);let acc=0;const out=[];
-  m.bays.forEach(b=>{const wb=b.reduce((s,x)=>s+x.w,0)/tot;if(m.grupo==='fundo')out.push({x:m.x0,y:m.y0+acc*(m.y1-m.y0),w:m.x1-m.x0,h:wb*(m.y1-m.y0)});else out.push({x:m.x0+acc*(m.x1-m.x0),y:m.y0,w:wb*(m.x1-m.x0),h:m.y1-m.y0});acc+=wb});
+  m.bays.forEach(b=>{const wb=b.reduce((s,x)=>s+x.w,0)/tot;if(m.grupo==='fundo'||m.grupo==='ponta')out.push({x:m.x0,y:m.y0+acc*(m.y1-m.y0),w:m.x1-m.x0,h:wb*(m.y1-m.y0)});else out.push({x:m.x0+acc*(m.x1-m.x0),y:m.y0,w:wb*(m.x1-m.x0),h:m.y1-m.y0});acc+=wb});
   return bi==null?out:[out[bi]];
 }
 let selSt=null;
@@ -444,8 +573,8 @@ function desenhaPlanta(){
   let s=`<image href="${PLANTA}" x="${P.x0}" y="${P.y0}" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
   ST.forEach((st,si)=>{const m=MV[st.mi];const r=retangulos(m,st.gr?null:st.bi)[0];const sets=setoresDe(st);
     const partes=st.gr?[{c:'Granel',w:1}]:m.bays[st.bi];const tw=partes.reduce((a,p)=>a+p.w,0);let acc=0;
-    let fill='';partes.forEach(p=>{const fw=p.w/tw;const rr=m.grupo==='fundo'?{x:r.x,y:r.y+acc*r.h,w:r.w,h:fw*r.h}:{x:r.x+acc*r.w,y:r.y,w:fw*r.w,h:r.h};acc+=fw;
-      const vt=m.grupo==='fundo',tx=st.gr?m.nome:p.c,lx=rr.x+rr.w/2,ly=rr.y+rr.h/2,fz=Math.min(.19,(vt?rr.h:rr.w)/Math.max(4,tx.length)*1.45,(vt?rr.w:rr.h)*.62);
+    let fill='';partes.forEach(p=>{const fw=p.w/tw;const rr=(m.grupo==='fundo'||m.grupo==='ponta')?{x:r.x,y:r.y+acc*r.h,w:r.w,h:fw*r.h}:{x:r.x+acc*r.w,y:r.y,w:fw*r.w,h:r.h};acc+=fw;
+      const vt=m.grupo==='fundo'||m.grupo==='ponta',tx=st.gr?m.nome:p.c,lx=rr.x+rr.w/2,ly=rr.y+rr.h/2,fz=Math.min(.19,(vt?rr.h:rr.w)/Math.max(4,tx.length)*1.45,(vt?rr.w:rr.h)*.62);
       fill+=`<rect class="f" x="${rr.x}" y="${rr.y}" width="${rr.w}" height="${rr.h}" fill="${COR[p.c]||'#8C6A55'}" fill-opacity=".74" stroke="#fff" stroke-width=".025"/>
         <text x="${lx}" y="${ly+fz*.36}" text-anchor="middle" font-size="${fz}" font-weight="700" fill="#fff" ${vt?`transform="rotate(-90 ${lx} ${ly})"`:''}>${esc(tx)}</text>`});
     const ok=pronto(si);const rot=st.gr?m.nome:sets.join(' + ');
@@ -455,7 +584,7 @@ function desenhaPlanta(){
   // pontas e mesa do mês, para orientar
   G.obj.filter(o=>o.t==='ponta'||o.t==='mesames').forEach(o=>{s+=`<rect x="${o.x0}" y="${o.y0}" width="${o.x1-o.x0}" height="${o.y1-o.y0}" fill="${o.t==='ponta'?'#CA942A':'#FBF1DE'}" fill-opacity="${o.t==='ponta'?.85:.9}" stroke="#CA942A" stroke-width=".03" ${o.t==='mesames'?'stroke-dasharray=".08 .06" rx=".2"':''}/>`;
     if(o.t==='mesames')s+=`<text x="${(o.x0+o.x1)/2}" y="${(o.y0+o.y1)/2+.06}" text-anchor="middle" font-size=".17" font-weight="700" fill="#461D17">Mesa do mês</text>`});
-  s+=`<text x="${P.x0+.15}" y="${2.1}" font-size=".2" font-weight="700" fill="#461D17" transform="rotate(-90 ${P.x0+.15} 2.1)">ENTRADA</text>`;
+  s+=`<rect x="${P.x0+.02}" y="4.5" width=".28" height="1.08" rx=".06" fill="#461D17"/><text x="${P.x0+.21}" y="5.04" text-anchor="middle" font-size=".17" font-weight="700" fill="#F7F5F1" transform="rotate(-90 ${P.x0+.21} 5.04)">ENTRADA</text>`;
   svg.innerHTML=s;
   $$('.bay',svg).forEach(g=>{const go=()=>abreSt(+g.dataset.si);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
@@ -526,6 +655,16 @@ function abre(x){
   const fecha=()=>{$('#folha').hidden=true;$('#folha').innerHTML=''};$('#fx').onclick=fecha;$('#veu').onclick=fecha;
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){fecha();document.removeEventListener('keydown',k)}});$('#fx').focus();
 }
+// ---------- ajustes da análise de gôndolas ----------
+function desenhaAj(){
+  const A=G.ajustes||[];if($('#ajLista').dataset.ok)return;$('#ajLista').dataset.ok=1;
+  const n=A.reduce((a,b)=>a+b.it.length,0),mods=A.filter(b=>b.mod).length;
+  $('#ajNum').innerHTML=[[n,'apontamentos respondidos','#596D49'],[mods,'módulos revistos','#7C381F'],[2,'pontas novas: Essential e Vitafor','#CA942A']].map(([v,t,c])=>`<div style="--k:${c}"><b>${v}</b>${t}</div>`).join('');
+  $('#ajLista').innerHTML=A.map((b,i)=>{const si=b.mod?ST.findIndex(st=>MV[st.mi].id===b.mod&&st.bi===b.bay):-1;
+    return `<article class="ajc"><header><h3>${esc(b.t)}</h3>${si>=0?`<button class="ver" data-si="${si}"><svg class="ic"><use href="#i-olho"/></svg>Ver o módulo</button>`:''}</header>
+      <ol>${b.it.map(([q,r])=>`<li><p class="q">${esc(q)}</p><p class="r"><svg class="ic"><use href="#i-check"/></svg><span>${esc(r)}</span></p></li>`).join('')}</ol></article>`}).join('');
+  $$('#ajLista .ver').forEach(bt=>bt.addEventListener('click',()=>abreSt(+bt.dataset.si)));
+}
 // ---------- vitrines ----------
 const V=G.vit||[];const ABR=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 let vSel=0;try{const u=localStorage.getItem('pin-vit-mes');const i=V.findIndex(m=>m.k===u);vSel=i>=0?i:Math.max(0,V.findIndex(m=>m.agora))}catch(e){vSel=Math.max(0,V.findIndex(m=>m.agora))}
@@ -555,7 +694,7 @@ function desenhaV(){
     <div class="vt-dts">${m.dt.map(x=>`<span><b>${x.d}</b> ${esc(x.n)}<em>${esc(x.nv)}</em></span>`).join('')||'<span>Sem data da rede no mês</span>'}</div>
     <div class="cron">${m.cron.map(([t,d])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join('')}</div></div>
   <div class="fach" style="--c:${m.cor};--vbg:${m.mm===11?'#211A17':`color-mix(in srgb, ${m.cor} 12%, #FBF8F3)`}"><div class="letreiro">DIVINA TERRA</div>
-    <div class="vidros">${vidro(S.ve,1.2,m)}<div class="porta">Entrada</div>${vidro(S.vd,2,m)}</div><div class="calcada"></div></div>
+    <div class="vidros">${vidro(S.ve,1.8,m)}${vidro(S.vd,2.3,m)}<div class="porta">Entrada</div></div><div class="calcada"></div></div>
   <div class="vt-g">
     <div class="cartao2" style="--c:${m.cor}"><div class="tt"><i>3</i><span><b>${esc(S.mesa.nome)}</b><small>${esc(S.mesa.onde)}</small></span></div><h4>${esc(S.mesa.tema)}</h4>
       <div class="mesa-il"><div class="prods">${S.mesa.it.map((it,i)=>tileV(it,S.mesa.k0+i+1)).join('')}</div><div class="tampo"></div><div class="pes"><i></i><i></i></div></div><p class="sub" style="font-size:14px">Placa da mesa: ${esc(S.mesa.promessa)}</p></div>

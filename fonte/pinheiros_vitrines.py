@@ -31,7 +31,8 @@ for m in G['moveis']:
     for b in m.get('bays', []):
         for sg in b:
             for nv in sg['nv']:
-                for it in nv['it']: PLANO[it['s']] = dict(n=it['n'], m=it['m'], onde=m['nome'])
+                for it in nv['it']:
+                    if not it.get('d'): PLANO[it['s']] = dict(n=it['n'], m=it['m'], onde=m['nome'])
 TUBOS = {t['s']: dict(n=t['n'], fam=t['fam']) for m in G['moveis'] if m.get('grupo') == 'granel' for t in m['tubos']}
 FOTO = set(int(k) for k in json.loads((R / 'assets/produtos/mapa.json').read_text()))
 
@@ -89,10 +90,10 @@ def escolhe(regras, mm, usados):
     for o in out: o.pop('regra')
     return out
 
-# Espaços da loja (planta R00): vitrine da esquerda 1,20 m (lado dos suplementos), vitrine da direita 2,00 m (lado do granel),
+# Espaços da loja (planta R00): vitrine da esquerda 1,80 m (lado dos suplementos), vitrine da direita 2,30 m (ao lado da porta, que fica do lado do granel),
 # mesa do mês no vão central e a ponta da gôndola 1, de frente para a porta.
-ESP = {'ve': ('Vitrine da esquerda', '1,20 m, lado dos suplementos'), 'vd': ('Vitrine da direita', '2,00 m, lado do granel'),
-       'mesa': ('Mesa do mês', 'vão central, entre as gôndolas e o café'), 'ponta': ('Ponta da entrada', 'gôndola 1, de frente para a porta')}
+ESP = {'ve': ('Vitrine da esquerda', '1,80 m, lado dos suplementos'), 'vd': ('Vitrine da direita', '2,30 m, ao lado da porta'),
+       'mesa': ('Mesa do mês', 'vão central, no fim do corredor do granel'), 'ponta': ('Ponta da entrada', 'gôndola 1, virada para a fachada')}
 CHOC = regra('Gourmet', 'Doces e chocolates', r'CHOC|BOMBOM|CACAU|TRUFA DE', 3, nao=r'PANETONE|OVO|CACAU (EM )?PO|CACAU PO')
 CAST = regra('Granel', None, r'CASTANHA|NOZES|AMENDOA|PISTACHE|MIX NUTS', 3)
 FRUT = regra('Granel', None, r'DAMASCO|TAMARA|AMEIXA|UVA PASSA|CRANBERRY|MIX (DE )?FRUTAS|FRUTA', 2)
@@ -225,7 +226,7 @@ for i in MES:
                       dt=[dict(d=a, n=n, nv=nv) for a, n, nv in dt], cron=cron(i, ano), sp=sp, nota=NOTAS.get(mm, ''),
                       peso=cal['peso'], C=cal['C'], A=cal['A'], E=cal['E']))
     if i.get('agora'):  # o prazo de plano já passou: pedido o quanto antes
-        saida[-1]['cron'][0] = ('Pedido para a rede, o quanto antes', '28/11')
+        saida[-1]['cron'][0] = ('Pedido para a rede, o quanto antes', 'já')
     if i['k'] == '2027-12':
         saida[-1]['nota'] = 'Repete a estrutura do Natal de 2026. Em outubro, refazer a escolha com a venda do Natal de 2026.'
 (R / 'analise/pinheiros_vitrines.json').write_text(json.dumps(saida, ensure_ascii=False))
