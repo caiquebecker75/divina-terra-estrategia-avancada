@@ -172,6 +172,20 @@ pool['est'] = pool.index.map(lambda s_: float(est_.get(s_, 0))); pool['nuc'] = p
 pool['preco'] = [(v_ / q_) if q_ > 0 else pm_rede.get(s_) for s_, v_, q_ in zip(pool.index, pool.v11, pool.q11)]
 pool = pool[(pool.v3 > 0) | pool.antigo | pool.nuc]
 pool = pool[~pool.setor.isin(FORA | {'Granel'}) & ~pool.setor.fillna('').str.contains('Geladeira') & pool.setor.notna() & ~pool.desc.str.contains(PL.EXC) & ~pool.index.isin(PL.REGIONAL)]
+# produtos da rede que Pinheiros não tem, com foto e vendidos em 5 lojas ou mais nos últimos 3 meses: só entram onde a
+# prateleira sobraria (fonte/pinheiros_merch.py), para não deixar espaço vazio
+fotos_ = {int(k) for k in json.loads((R / 'assets/produtos/mapa.json').read_text())}
+r3_ = d[d.p.isin(sorted(d.p.unique())[-3:])].assign(sku=lambda t: t.sku.astype(int)).groupby('sku').agg(
+    desc=('desc', 'first'), marca=('marca', 'first'), v=('valor', 'sum'), q=('qtd', 'sum'), lojas=('loja', 'nunique'))
+r3_ = r3_[~r3_.index.isin(pool.index) & ~r3_.index.isin(set(x.sku.astype(int))) & r3_.index.isin(fotos_) & (r3_.lojas >= 5)]
+ext_ = pd.DataFrame(dict(desc=r3_.desc, marca=r3_.marca, v11=r3_.v / r3_.lojas * 11 / 3, q11=r3_.q / r3_.lojas * 11 / 3, v3=r3_.v / r3_.lojas, q3=r3_.q / r3_.lojas), index=r3_.index)
+ext_['setor'] = ext_.index.map(lambda s_: cls.setor.get(s_)); ext_['prat'] = ext_.index.map(lambda s_: cls.prateleira.get(s_))
+ext_['est'] = 0.0; ext_['nuc'] = False; ext_['antigo'] = False; ext_['preco'] = r3_.v / r3_.q.clip(lower=1)
+ext_ = ext_[ext_.marca.isin(set(pool.marca))]  # só marcas que Pinheiros já trabalha: sem fornecedor novo
+ext_ = ext_[ext_.setor.notna() & ~ext_.setor.isin(FORA | {'Granel'}) & ~ext_.setor.fillna('').str.contains('Geladeira') & ~ext_.desc.str.contains(PL.EXC) & ~ext_.index.isin(PL.REGIONAL)]
+pool['extra'] = False; ext_['extra'] = True
+pool = pd.concat([pool, ext_])
+EXTRA = set(ext_.index)
 rede_marca = d.assign(sku=d.sku.astype(int)).assign(setor=lambda t: t.sku.map(cls.setor)).groupby(['setor', 'marca']).valor.sum()
 pool.to_pickle(R / 'analise/pinheiros_pool.pkl'); rede_marca.to_pickle(R / 'analise/rede_marca_setor.pkl')
 print('universo do planograma:', len(pool), 'produtos')
@@ -197,10 +211,11 @@ for cat, cc in cats.items():
 u['planograma'] = u.sku.map(lambda s: pos[int(s)][0] if pd.notna(s) and int(s) in pos else '')
 u['lugar'] = u.sku.map(lambda s: f'{pos[int(s)][1]} · {pos[int(s)][2]}' if pd.notna(s) and int(s) in pos else '')
 u['frentes'] = u.sku.map(lambda s: pos[int(s)][3] if pd.notna(s) and int(s) in pos else None)
-inc = [s for s in pos if s in set(falta)]
+inc = [s for s in pos if s in set(falta) or s in EXTRA]
 novos = pd.DataFrame([dict(sku=s, desc=info.desc.get(s, ''), marca=info.marca.get(s, ''), setor=cls.setor.get(s), prateleira=cls.prateleira.get(s),
                            estoque=0, v11=0, q11=0, v3=0, q3=0, papel=ABR.get(s, {}).get('papel', ''), giro=0, cobertura=None, preco=None, valor_est=None,
-                           acao='Incorpora: núcleo da rede que a loja não tem', origem='Núcleo da rede', planograma=pos[s][0], lugar=f'{pos[s][1]} · {pos[s][2]}', frentes=pos[s][3]) for s in inc])
+                           acao='Incorpora: produto da rede para completar a prateleira' if s in EXTRA else 'Incorpora: núcleo da rede que a loja não tem',
+                           origem='Rede, para completar a prateleira' if s in EXTRA else 'Núcleo da rede', planograma=pos[s][0], lugar=f'{pos[s][1]} · {pos[s][2]}', frentes=pos[s][3]) for s in inc])
 u = pd.concat([u, novos.astype(object)], ignore_index=True)
 no_plano = u.planograma.ne('')
 u.loc[(u.acao == 'Saudável') & ~no_plano & ~u.setor.isin(FORA), 'acao'] = 'Fora do planograma: reduz ou sai aos poucos'
@@ -234,7 +249,7 @@ COLS = {'sku': 'SKU', 'desc': 'Produto', 'marca': 'Marca', 'setor': 'Setor', 'pr
 out = u[list(COLS)].rename(columns=COLS).copy()
 for col in ('Giro por semana', 'Semanas de estoque', 'Venda 11 meses (R$)', 'Estoque a preço de venda (R$)'):
     out[col] = out[col].map(lambda val: round(float(val), 1) if pd.notna(val) else None)
-ORD = ['Repor já: vende e está sem estoque', 'Incorpora: núcleo da rede que a loja não tem', 'Excesso: mais de 6 meses de estoque', 'Estoque alto: de 3 a 6 meses', 'Parado: vendeu antes de julho',
+ORD = ['Repor já: vende e está sem estoque', 'Incorpora: núcleo da rede que a loja não tem', 'Incorpora: produto da rede para completar a prateleira', 'Excesso: mais de 6 meses de estoque', 'Estoque alto: de 3 a 6 meses', 'Parado: vendeu antes de julho',
        'Parado: sem venda em 11 meses', 'Fora do planograma: reduz ou sai aos poucos', 'Repor para o planograma: entra com 1 frente', 'Saudável', 'Sem estoque e fora do planograma: não repor', 'Fora dos 16 setores']
 out = out.assign(o=out['O que fazer'].map(ORD.index)).sort_values(['o', 'Setor', 'Venda 11 meses (R$)'], ascending=[True, True, False]).drop(columns='o')
 rs = u.groupby('acao').agg(produtos=('desc', 'count'), estoque=('estoque', 'sum'), valor=('valor_est', 'sum')).reindex(ORD).fillna(0)
@@ -289,6 +304,7 @@ br = lambda val, k=0: f'{val:,.{k}f}'.replace(',', 'X').replace('.', ',').replac
 import math
 SEM11 = 47.8
 giro_rede = {int(r_.sku): r_.qtd / r_.lojas / SEM11 for r_ in med.itertuples()}
+giro_rede.update({int(s_): float(pool.loc[s_, 'q3']) / 13 for s_ in EXTRA})
 ped = []
 for r_ in u.itertuples():
     if pd.isna(r_.sku): continue
@@ -301,7 +317,8 @@ for r_ in u.itertuples():
     alvo = max(2, math.ceil(gir * 3)) if granel_ else max(fr + (1 if gir >= .5 else 0), math.ceil(gir * 5))
     pedir = math.ceil(max(0, alvo - (r_.estoque or 0)))
     if pedir <= 0: continue
-    pri = ('1. Repor já' if r_.acao == 'Repor já: vende e está sem estoque' else '2. Núcleo a incorporar' if r_.acao.startswith('Incorpora') else '3. Completar o planograma')
+    pri = ('1. Repor já' if r_.acao == 'Repor já: vende e está sem estoque' else '2. Núcleo a incorporar' if r_.acao.startswith('Incorpora: núcleo')
+           else '3. Novo da rede' if r_.acao.startswith('Incorpora') else '4. Completar o planograma')
     preco_ = r_.preco if pd.notna(r_.preco) and r_.preco else pm_rede.get(s_)
     ped.append(dict(Prioridade=pri, Marca=str(r_.marca).title() if r_.marca else '', SKU=s_, Produto=str(r_.desc).title(), Setor=r_.setor, Lugar=r_.lugar or 'Parte local, 1 frente',
                     Frentes=fr, Estoque=round(float(r_.estoque or 0), 2), Giro=round(gir, 2), Alvo=alvo, Pedir=pedir, Unidade='kg' if granel_ else 'un.',
@@ -317,7 +334,8 @@ TX = [('Divina Terra · Pinheiros · lista de pedido para o planograma', 't'),
       ('Prioridade', 's'),
       ('1. Repor já: vende pelo menos 1 a cada 2 semanas e está sem estoque.', ''),
       ('2. Núcleo a incorporar: produto essencial da rede que a loja ainda não tem. Já tem lugar no planograma.', ''),
-      ('3. Completar o planograma: está no desenho e o estoque não cobre as frentes ou as próximas semanas de venda.', ''), ('', ''),
+      ('3. Novo da rede: vende em outras lojas da rede e entra para a prateleira não ficar com espaço vazio.', ''),
+      ('4. Completar o planograma: está no desenho e o estoque não cobre as frentes ou as próximas semanas de venda.', ''), ('', ''),
       ('Quanto pedir', 's'),
       ('Alvo = 4 semanas de venda até a próxima compra + 1 semana de segurança, e nunca menos que as frentes do planograma; quem vende 1 a cada 2 semanas ou mais ganha 1 unidade a mais. Pedir = alvo menos o estoque de 12/11.', ''),
       ('Granel, em kg: 3 semanas de venda, com mínimo de 2 kg por tubo. Essencial que a loja não vende: giro médio de uma loja da rede.', ''),
@@ -346,7 +364,7 @@ for mca in ordem_m:
                   f'<td class="n">{br(r_.Estoque, 0 if float(r_.Estoque).is_integer() else 2)}</td><td class="n"><b>{r_.Pedir}</b> {r_.Unidade}</td><td class="n">{("R$ " + br(r_.Valor, 0)) if pd.notna(r_.Valor) else ""}</td></tr>' for r_ in t.itertuples())
     grp += f'<section class="mc"><h3>{html.escape(mca or "Sem marca")} <small>{len(t)} produtos · R$ {br(t.Valor.sum() / 1000, 1)} mil a preço de venda</small></h3><table class="tb"><thead><tr><th>Prioridade</th><th>SKU</th><th>Produto</th><th>Setor</th><th>Lugar no planograma</th><th>Estoque 12/11</th><th>Pedir</th><th>Valor</th></tr></thead><tbody>{lin}</tbody></table></section>'
 cards2 = [(f'{len(P)}', 'produtos a pedir'), (f'{(P.Prioridade == "1. Repor já").sum()}', 'repor já'), (f'{(P.Prioridade == "2. Núcleo a incorporar").sum()}', 'núcleo a incorporar'),
-          (f'{(P.Prioridade == "3. Completar o planograma").sum()}', 'para completar o planograma'), (f'R$ {br(P.Valor.sum() / 1000, 0)} mil', 'a preço de venda'), (f'{P.Marca.nunique()}', 'marcas')]
+          (f'{(P.Prioridade == "3. Novo da rede").sum()}', 'novos da rede'), (f'{(P.Prioridade == "4. Completar o planograma").sum()}', 'para completar o planograma'), (f'R$ {br(P.Valor.sum() / 1000, 0)} mil', 'a preço de venda'), (f'{P.Marca.nunique()}', 'marcas')]
 pg2 = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Pinheiros · lista de pedido</title><link rel="icon" href="assets/logos/dt-icone-terra.svg">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
@@ -424,4 +442,4 @@ print('guia:', len(moveis_g), 'móveis', sum(len(m_['bays']) for m_ in moveis_g 
 print(rs.round(0).to_string()); print('no planograma:', len(pos), '| incorpora:', len(inc))
 for l_ in LOG_M:
     if l_[2] < l_[1]: print('  não coube:', l_)
-print('fora do planograma (vende, sem lugar):', len(FORA_M), FORA_M.grp.value_counts().to_dict())
+F_ = FORA_M[~FORA_M.extra]; print('fora do planograma (vende, sem lugar):', len(F_), F_.grp.value_counts().to_dict())

@@ -138,6 +138,7 @@ AJUSTES = [
  (None, 0, 'Também corrigimos', [
   ('Posição da porta no mapa.', 'A porta de Pinheiros fica do lado do granel, como na planta; o mapa e o calendário de vitrines foram corrigidos.'),
   ('Medidas das vitrines.', 'Vitrine da esquerda com 1,80 m e da direita com 2,30 m, ao lado da porta.'),
+  ('Nenhum espaço vazio.', 'Toda prateleira sai cheia. Onde faltava produto, entraram 50 itens que vendem em outras lojas da rede, só de marcas que Pinheiros já trabalha (marcados como novos, no pedido). O resto do espaço virou frente extra para os que mais vendem.'),
  ]),
 ]
 G['ajustes'] = [dict(mod=m, bay=b, t=t, it=[list(x) for x in its]) for m, b, t, its in AJUSTES]
@@ -469,7 +470,7 @@ details.grp summary small{color:var(--muted);font-weight:500;margin-left:auto}
     <div><span class="pn"><i>4</i><svg class="ic"><use href="#i-tag"/></svg></span><b>Etiqueta e foto</b><p>Etiqueta de preço em cada produto e uma foto do módulo pronto para o grupo.</p></div>
   </div>
   <div class="sec"><span class="eb2"><svg class="ic"><use href="#i-olho"/></svg>Legenda</span><h2 class="h2">O que cada <em>cor</em> quer dizer</h2></div>
-  <div class="leg"><span><i class="dot d-tem"></i>Já tem na loja: pegue e arrume aqui</span><span><i class="dot d-pedir"></i>Chega no pedido: deixe o espaço e a etiqueta</span><span><i class="dot d-novo"></i>Novo na loja: chega no pedido</span><span><i class="dot d-livre"></i>Espaço livre da loja</span></div>
+  <div class="leg"><span><i class="dot d-tem"></i>Já tem na loja: pegue e arrume aqui</span><span><i class="dot d-pedir"></i>Chega no pedido: deixe o espaço e a etiqueta</span><span><i class="dot d-novo"></i>Novo na loja: chega no pedido</span></div>
   <div class="sec"><span class="eb2"><svg class="ic"><use href="#i-regras"/></svg>Exposição</span><h2 class="h2">Quatro regras <em>de ouro</em></h2></div>
   <div class="regras">
     <div><svg class="ic"><use href="#i-olho"/></svg><b>Nos olhos, o que mais vende</b><span>Níveis 3 e 4, marcados em amarelo no desenho.</span></div>
@@ -623,7 +624,7 @@ function desenha(){
     if(m.niv===7)est+=`<div class="nl"><b>7</b>topo</div><div class="pr ae"><em>Nível 7: só estoque aéreo e placa do setor</em></div>`;
     niveis.forEach(({n,linha})=>{const ol=(n===3||n===4)?' olho':'';est+=`<div class="nl${ol}"><b>${n}</b><span>${NIV[n]}</span></div><div class="pr${ol}">`;
       linha.forEach(l=>{const W=l.sg.w;let usado=0;const its=l.its.map(x=>{const lw=x.it.w*Math.max(1,x.it.f);usado+=lw;return tile(x.it,x.k,Math.min(100,lw/W*100))}).join('');
-        const sobra=W-usado;est+=`<div class="seg" style="flex:${l.sg.w}"><span class="rot">${esc(l.nv.r||l.sg.c)}</span><div class="its">${its}${sobra>=12?`<span class="livre">${usado>0?'livre':'Livre: placa ou produto da loja'}</span>`:''}</div></div>`});
+        const sobra=W-usado;est+=`<div class="seg" style="flex:${l.sg.w}"><span class="rot">${esc(l.nv.r||l.sg.c)}</span><div class="its">${its}</div></div>`});
       est+='</div>'});
     est+='</div>';
     const lista=niveis.map(({n,linha})=>{const xs=itens.filter(x=>x.n===n);if(!xs.length)return'';const ol=(n===3||n===4)?' olho':'';const rots=[...new Set(linha.map(l=>l.nv.r).filter(Boolean))].join(' · ');
@@ -632,7 +633,7 @@ function desenha(){
     p.innerHTML=`<div class="mod"><div style="display:grid;gap:12px;min-width:0">${cab}${miniMapa(cur)}<p class="sub">${esc(m.nota)}</p>
       <div class="setores">${b.map(sg=>`<span style="background:${COR[sg.c]};color:#fff">${esc(sg.c)}</span>`).join('')}<span>${itens.length} produtos</span>${ped?`<span style="background:var(--pedir);color:#fff">${ped} chegam no pedido</span>`:''}</div>
       <div class="movel"><div class="med"><span>← ${num(larguraSt(st),2)} m →</span><span>toque num produto para ver o nome</span></div>${est}</div>
-      <div class="leg"><span><i class="dot d-tem"></i>Já tem</span><span><i class="dot d-pedir"></i>Pedido</span><span><i class="dot d-novo"></i>Novo</span><span><i class="dot d-livre"></i>Livre</span></div></div>
+      <div class="leg"><span><i class="dot d-tem"></i>Já tem</span><span><i class="dot d-pedir"></i>Pedido</span><span><i class="dot d-novo"></i>Novo</span></div></div>
       <div style="display:grid;gap:12px;min-width:0">${checks('Esvaziei e limpei as prateleiras','Arrumei igual ao desenho','Pus as etiquetas e tirei a foto')}<div class="lista">${lista}</div>${prox}</div></div>`;
     $$('.it,.ln li',p).forEach(el=>el.addEventListener('click',()=>{const x=itens.find(i=>i.k===+el.dataset.k);if(x)abre({it:x.it,n:x.n,rot:x.rot,setor:x.setor,si:cur})}));
   }
@@ -740,7 +741,7 @@ grupos(G.tirar,'#lTirar','p');grupos(G.guardar,'#lGuardar','g');
 // ---------- pedido ----------
 (function(){const por={};G.pedido.forEach(x=>{(por[x.m||'Sem marca']=por[x.m||'Sem marca']||[]).push(x)});
   const ord=Object.keys(por).sort((a,b)=>por[b].length-por[a].length);const pri=t=>G.pedido.filter(x=>x.pri===t).length;
-  $('#pedNum').innerHTML=[[pri('Repor já'),'repor já: vende bem e acabou','#461D17'],[pri('Núcleo a incorporar'),'novos na loja','#7C381F'],[pri('Completar o planograma'),'para completar o planograma','#CA942A']].map(([v,t,c])=>`<div style="--k:${c}"><b>${v}</b>${t}</div>`).join('');
+  $('#pedNum').innerHTML=[[pri('Repor já'),'repor já: vende bem e acabou','#461D17'],[pri('Núcleo a incorporar'),'núcleo da rede','#7C381F'],[pri('Novo da rede'),'novos da rede para completar a prateleira','#9A4A2A'],[pri('Completar o planograma'),'para completar o planograma','#CA942A']].map(([v,t,c])=>`<div style="--k:${c}"><b>${v}</b>${t}</div>`).join('');
   $('#lPedido').innerHTML=ord.map(m=>`<details class="grp"><summary>${esc(m)}<small>${por[m].length} produtos</small></summary><ul class="tl">${por[m].map(x=>`<li><span class="dot ${x.pri==='Repor já'?'d-tirar':x.pri==='Núcleo a incorporar'?'d-novo':'d-pedir'}"></span><span><b>${esc(x.n)}</b><small>${esc(x.pri)} · ${esc(x.lg)}</small></span><span class="q">${x.q} ${esc(x.un)}</span></li>`).join('')}</ul></details>`).join('');
 })();
 // ---------- números ----------

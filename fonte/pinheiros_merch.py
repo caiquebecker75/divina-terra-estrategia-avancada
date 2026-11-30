@@ -40,7 +40,7 @@ REGRAS = [
     ('pre', None, None, r'PRE WORKOUT|EXQUENTA|PRE ACTION|BETA ACTION|PRE TREINO|BETA ALANINA|TAURINE|CAFEINA \d+CAPS', None),
     ('nitrato', None, None, r'\bBT\b|NITRO400|NITRATO', None),
     ('energia_foco', None, None, r'BRAIN ?UP|ENERGYZER|FOCUS|BRAIN FOCUS|GUARANA', None),
-    ('cafe_func', None, None, r'BRAINSTORM COFFEE', None),
+    ('cafe_func', None, None, r'BRAINSTORM COFFEE|SUPERCAFE|DESINCOFFE', None),
     ('aminos', None, None, r'LIVESTRONG|AMINOLIFT|AMINO GREENS|AMINNU|AMINOVITA|BCAA|MUSCLE SYNERGY|CHOCO ENERGY', None),
     ('gel', None, None, r'\bGEL\b|CARBO ACTION|25 CARB|ENERGY GEL|ENDUR', None),
     ('eletrolito', None, None, r'ELETROLITO|HYDROLIFT|\bHIDRA\b', None),
@@ -241,8 +241,7 @@ BLOCOS = [
     B('Carboidratos', [('G3A', 1, 0)], ['carbo']),
     B('Géis', [('G3A', 2, 0), ('G3A', 3, 0)], ['gel']),
     B('Eletrólitos e hidratação', [('G3A', 4, 0), ('G3A', 5, 0), ('G3A', 6, 0)], ['eletrolito'], ordem_marcas=['ESSENTIAL', 'LIQUIDIZ']),
-    B('Pós-treino e aminoácidos', [('G3A', k, 1) for k in (1, 2, 3, 4, 5)], ['aminos']),
-    B('Acessórios', [('G3A', 6, 1)], ['acessorio']),
+    B('Pós-treino, aminoácidos e acessórios', [('G3A', k, 1) for k in (1, 2, 3, 4, 5, 6)], ['aminos', 'acessorio']),
     B('Biscoitos e torradas', [('G3B', k, 0) for k in (1, 2, 3, 4)], ['sg_salgado']),
     B('Polvilho (Chef Di Serio e Alere juntos)', [('G3B', 5, 0), ('G3B', 6, 0)], ['sg_polvilho']),
     B('Doces sem glúten', [('G3B', 1, 1), ('G3B', 2, 1)], ['sg_doce']),
@@ -258,8 +257,8 @@ BLOCOS = [
     B('Chocolates', [('G4B', k) for k in (2, 3, 4, 5)], ['g_choc']),
     B('Pastas e cremes', [('G4B', 6)], ['g_doce'], filtro=lambda r: bool(re.search(PASTA, sem_acento(r['desc'])))),
     # pontas: segundo ponto de Essential e Vitafor
-    B('Essential · mais vendidos', [('PE', k) for k in (1, 2, 3, 4, 5, 6)], None, marcas=ESS, filtro=POTE, ordem='giro_tam', dup=True, limite=14, frentes=2),
-    B('Vitafor · mais vendidos', [('PV', k) for k in (1, 2, 3, 4, 5, 6)], None, marcas=VIT, filtro=POTE, ordem='giro_tam', dup=True, limite=14, frentes=2),
+    B('Essential · mais vendidos', [('PE', k) for k in (1, 2, 3, 4, 5, 6)], None, marcas=ESS, filtro=POTE, ordem='giro_tam', dup=True, frentes=2),
+    B('Vitafor · mais vendidos', [('PV', k) for k in (1, 2, 3, 4, 5, 6)], None, marcas=VIT, filtro=POTE, ordem='giro_tam', dup=True, frentes=2),
     # encapsulados
     B('NAC', [('E1', 1), ('E1', 2)], ['imun'], filtro=lambda r: bool(re.search(r'NAC|ACETIL|CISTEINA', sem_acento(r['desc'])))),
     B('Própolis, colostro e defesa', [('E1', 3), ('E1', 4)], ['imun'], filtro=lambda r: bool(re.search(r'PROPOLIS|COLOSFORT|IMMUNE|MORINGA|CURCUMA', sem_acento(r['desc'])))),
@@ -306,7 +305,6 @@ def _ordena(c, how, rm, blk=None):
     c = c.copy()
     if how == 'giro_desc': return c.sort_values(['v3', 'v11'], ascending=False)
     if how == 'giro_tam':  # pontas: os mais vendidos da marca, arrumados do menor (em cima) para o maior (embaixo)
-        c = c.sort_values(['v3', 'v11'], ascending=False).head(blk['limite'] if blk else len(c))
         c['tb'] = c.banda.map({'dose': 0, 'peq': 1, 'gde': 2})
         return c.sort_values(['tb', 'w', 'v3'], ascending=[True, True, False])
     if how == 'preco':
@@ -344,15 +342,34 @@ def monta(pool, rede_marca, PL):
                 cap[(m['id'], bi, n)] = wcm; cat_de[(m['id'], bi)] = (cat, wcm)
     usado = {k: [] for k in cap}; ocup = {k: 0.0 for k in cap}; colocado = set(); log = []
     reg = {r['sku']: r for r in t.to_dict('records')}
-    for blk in BLOCOS:
-        c = t if not blk['grupos'] else t[t.grp.isin(blk['grupos'])]
+    def filtra(src, blk):
+        c = src if not blk['grupos'] else src[src.grp.isin(blk['grupos'])]
         if blk['marcas']: c = c[c.marca.map(sem_acento).str.contains(blk['marcas'], regex=True)]
         if blk['sem_marcas']: c = c[~c.marca.map(sem_acento).str.contains(blk['sem_marcas'], regex=True)]
-        if blk['filtro']: c = c[[bool(blk['filtro'](r)) for r in c.to_dict('records')]]
+        if blk['filtro'] and len(c): c = c[[bool(blk['filtro'](r)) for r in c.to_dict('records')]]
         if not blk['dup']: c = c[~c.sku.isin(colocado)]
+        return c
+    base_t, ext_t = t[~t.extra], t[t.extra]
+    f0 = lambda r: min(3, 1 + (r['giro'] >= 0.3) + (r['giro'] >= 1))
+    for blk in BLOCOS:
+        slots = [(s[0], s[2] if len(s) > 2 else 0, s[1]) for s in blk['slots']]
+        livre0 = sum(cap[s] - ocup[s] for s in slots)
+        c = filtra(base_t, blk)
+        if blk['ordem'] == 'giro_tam':  # ponta: os mais vendidos da marca até encher, com as frentes do bloco
+            keep, acc = [], 0.0
+            for r in c.sort_values(['v3', 'v11'], ascending=False).to_dict('records'):
+                if acc + r['w'] * blk['frentes'] <= livre0: keep.append(r['sku']); acc += r['w'] * blk['frentes']
+            c = c[c.sku.isin(keep)]
+        elif not blk['dup']:  # prateleira que sobraria: completa com o que vende na rede, da mesma categoria
+            need = sum(r['w'] * f0(r) for r in c.to_dict('records'))
+            if need < 0.9 * livre0:
+                e = filtra(ext_t, blk).sort_values('v3', ascending=False); add = []
+                for r in e.to_dict('records'):
+                    if need >= 0.9 * livre0: break
+                    add.append(r['sku']); need += r['w'] * 2
+                c = pd.concat([c, e[e.sku.isin(add)]])
         c = _ordena(c, blk['ordem'], rm, blk)
         if blk['limite']: c = c.head(blk['limite'])
-        slots = [(s[0], s[2] if len(s) > 2 else 0, s[1]) for s in blk['slots']]
         itens = c.to_dict('records'); tot = sum(r['w'] for r in itens); livre = sum(cap[s] - ocup[s] for s in slots)
         alvo = tot / len(slots) if blk['equilibra'] and tot <= livre else None
         k = 0; fora = []
@@ -377,6 +394,13 @@ def monta(pool, rede_marca, PL):
                 if q['f'] < q['alvo'] and larg() + reg[q['sku']]['w'] <= cap[s]: q['f'] += 1
         for q in sorted(its, key=lambda q: -reg[q['sku']]['v3']):
             if q['f'] < 2 and not q['dup'] and larg() + reg[q['sku']]['w'] <= cap[s]: q['f'] += 1
+        # sem espaço vazio: a sobra vira frente para quem mais vende por frente, até um produto ocupar no máximo ~metade da prateleira
+        for teto in (48, 70, 200):
+            while True:
+                resto = cap[s] - larg()
+                cand = [q for q in its if reg[q['sku']]['w'] <= resto and reg[q['sku']]['w'] * (q['f'] + 1) <= max(teto, reg[q['sku']]['w'])]
+                if not cand: break
+                q = max(cand, key=lambda q: (reg[q['sku']]['v3'] + 1) / q['f']); q['f'] += 1
     # saída no formato do motor (cats): uma categoria por rótulo, com a posição de cada módulo
     cats = {}
     for m in MOV:
