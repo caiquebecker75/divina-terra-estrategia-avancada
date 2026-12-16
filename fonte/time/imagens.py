@@ -26,6 +26,18 @@ em_pe('75', 'barras.jpg')
 for f in ['f16', 'f30', 'f31', 'f61', 'f39', 'f50', 'f03', 'f64']:
     im = Image.open(DIAG / f'{f}.jpg').convert('RGB'); im.thumbnail((640, 640)); im.save(OUT / f'd-{f}.jpg', quality=80, optimize=True)
 
+# Dia da montagem em Pinheiros (30/11/2026): fotos do Google Fotos do Caique, salvas no HD. Caixa recortado sem o rosto de quem atende.
+MONT = pathlib.Path('/Volumes/hd caique becker/Mac Caique/Downloads/divina-terra/pinheiros/montagem-30-11')
+CORTES = {'antes-caixa': (.22, .34, 1.0, .78), 'depois-caixa': (.0, .36, .78, .80)}  # deitadas, abaixo de quem está no caixa
+if MONT.exists():
+    for f in sorted(MONT.glob('pinheiros-30-11-*.jpg')):
+        n = f.stem.replace('pinheiros-30-11-', '')
+        im = ImageOps.exif_transpose(Image.open(f)).convert('RGB')
+        if n in CORTES:
+            x0, y0, x1, y1 = CORTES[n]; W, H = im.size; im = im.crop((int(W * x0), int(H * y0), int(W * x1), int(H * y1)))
+        im = ImageOps.fit(im, (960, 720) if n in CORTES else (720, 960), Image.LANCZOS, centering=(.5, .5))
+        im.save(OUT / f'm-{n}.jpg', quality=80, optimize=True, progressive=True)
+
 if CAP:
     def conv(nome, larg, saida=None, corte=None):
         im = Image.open(CAP / f'{nome}.png').convert('RGB')

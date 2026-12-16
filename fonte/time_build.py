@@ -22,8 +22,9 @@ CAPS = [('De onde partimos', 8, ['Como chegamos até aqui', 'O que a gente encon
                                   'Um planograma para cada tamanho de loja', '2027 mês a mês'],
          ['Os 16 setores', 'Núcleo, lista e local', 'Prateleira e planograma', 'O calendário de 2027']),
         ('O que já está pronto', 12, ['Tudo o que já foi entregue', 'A revisão de vocês virou trabalho', 'Pinheiros, a loja do piloto',
-                                      'Antes de montar, o estoque', 'O planograma nos móveis da loja', 'O guia da loja, no celular'],
-         ['As entregas', 'A devolutiva de vocês', 'Pinheiros pronta para montar']),
+                                      'Antes de montar, o estoque', 'O planograma nos móveis da loja', 'O guia da loja, no celular',
+                                      'O dia da montagem em Pinheiros'],
+         ['As entregas', 'A devolutiva de vocês', 'Pinheiros: estoque, guia e montagem']),
         ('O que vem agora', 8, ['O piloto: doze semanas em Pinheiros', 'Da loja piloto à rede inteira', 'O que cada time faz agora', 'Resumindo'],
          ['O piloto', 'A rede inteira', 'Quem faz o quê'])]
 
