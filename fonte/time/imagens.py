@@ -38,6 +38,30 @@ if MONT.exists():
         im = ImageOps.fit(im, (960, 720) if n in CORTES else (720, 960), Image.LANCZOS, centering=(.5, .5))
         im.save(OUT / f'm-{n}.jpg', quality=80, optimize=True, progressive=True)
 
+# Antes e depois da prateleira: foto da visita de 14/10 (diagnóstico) e a mesma prateleira, ou a mesma categoria,
+# depois da montagem (fotos do Caique, copiadas para o HD). Recorte (x0, y0, largura) em fração da foto; p = 3:4 em pé, l = 4:3 deitada.
+DEP = pathlib.Path('/Volumes/hd caique becker/Mac Caique/Downloads/divina-terra/pinheiros/depois-montagem')
+def wz(h): return DEP / f'WhatsApp Image 2026-12-16 at {h}.jpeg'
+AD = [('foco-antes', FOTOS / 'foto-70.jpg', (0, 0, 1), 'p'), ('foco-depois', wz('09.12.32 (3)'), (.06, .07, .88), 'p'),
+      ('polvilho-antes', FOTOS / 'foto-82.jpg', (0, 0, 1), 'p'), ('polvilho-depois', wz('09.12.31 (1)'), (.24, .12, .72), 'p'),
+      ('essential-antes', FOTOS / 'foto-36.jpg', (0, 0, 1), 'p'), ('essential-depois', wz('09.12.30 (3)'), (0, .14, 1), 'l'),
+      ('omega-depois', wz('09.12.31 (2)'), (.12, .2, .76), 'l'),
+      ('puravida-antes', FOTOS / 'foto-72.jpg', (0, .2, 1), 'l'), ('puravida-depois', wz('09.12.35 (3)'), (0, .22, .9), 'l'),
+      ('chas-antes', FOTOS / 'foto-54.jpg', (0, 0, 1), 'l'), ('chas-depois', wz('09.12.32 (1)'), (.04, .08, .92), 'l'),
+      ('ponta-antes', FOTOS / 'foto-48.jpg', (.12, 0, .82), 'p'), ('ponta-depois', wz('09.12.30 (1)'), (.14, .03, .8), 'p')]
+LUPAS = [('omega', .35, .365, .17), ('crealift', .64, .485, .15), ('mg', .365, .575, .13)]  # centro e lado, na foto da ponta da Essential
+if DEP.exists():
+    for n, f, (x0, y0, wf), fmt in AD:
+        im = ImageOps.exif_transpose(Image.open(f)).convert('RGB'); W, H = im.size
+        cw = int(W * wf); ch = int(cw * (4 / 3 if fmt == 'p' else 3 / 4)); X, Y = int(W * x0), int(H * y0)
+        assert X + cw <= W + 2 and Y + ch <= H + 2, n
+        im = im.crop((X, Y, min(W, X + cw), min(H, Y + ch))).resize((720, 960) if fmt == 'p' else (960, 720), Image.LANCZOS)
+        im.save(OUT / f'ad-{n}.jpg', quality=80, optimize=True, progressive=True)
+    im = ImageOps.exif_transpose(Image.open(wz('09.12.30 (1)'))).convert('RGB'); W, H = im.size
+    for n, cx, cy, s in LUPAS:
+        S = int(W * s); X, Y = int(W * cx - S / 2), int(H * cy - S / 2)
+        im.crop((X, Y, X + S, Y + S)).resize((300, 300), Image.LANCZOS).save(OUT / f'ad-lupa-{n}.jpg', quality=82, optimize=True)
+
 if CAP:
     def conv(nome, larg, saida=None, corte=None):
         im = Image.open(CAP / f'{nome}.png').convert('RGB')

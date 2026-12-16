@@ -16,16 +16,18 @@ def br(n): return f'{n:,}'.replace(',', '.')
 # ---------------------------------------------------------------- fio da história: as cinco partes da hora
 CAPS = [('De onde partimos', 8, ['Como chegamos até aqui', 'O que a gente encontrou na loja', 'Metade do caixa vem de um motor só'],
          ['O caminho até aqui', 'O diagnóstico da loja', 'O peso do suplemento']),
-        ('Para onde vamos', 10, ['A frase que guia a rede', 'Três motivos para entrar na loja', 'Por que esse caminho', 'Como a cliente sente isso na loja'],
+        ('Para onde vamos', 9, ['A frase que guia a rede', 'Três motivos para entrar na loja', 'Por que esse caminho', 'Como a cliente sente isso na loja'],
          ['A frase que guia a rede', 'Os três motivos', 'Por que esse caminho']),
-        ('Como a loja muda', 12, ['Todo produto ganhou um lugar', 'O que toda loja tem e o que cada uma escolhe', 'Como se monta uma prateleira',
+        ('Como a loja muda', 11, ['Todo produto ganhou um lugar', 'O que toda loja tem e o que cada uma escolhe', 'Como se monta uma prateleira',
                                   'Um planograma para cada tamanho de loja', '2027 mês a mês'],
          ['Os 16 setores', 'Núcleo, lista e local', 'Prateleira e planograma', 'O calendário de 2027']),
-        ('O que já está pronto', 12, ['Tudo o que já foi entregue', 'A revisão de vocês virou trabalho', 'Pinheiros, a loja do piloto',
+        ('O que já está pronto', 15, ['Tudo o que já foi entregue', 'A revisão de vocês virou trabalho', 'Pinheiros, a loja do piloto',
                                       'Antes de montar, o estoque', 'O planograma nos móveis da loja', 'O guia da loja, no celular',
-                                      'O dia da montagem em Pinheiros'],
-         ['As entregas', 'A devolutiva de vocês', 'Pinheiros: estoque, guia e montagem']),
-        ('O que vem agora', 8, ['O piloto: doze semanas em Pinheiros', 'Da loja piloto à rede inteira', 'O que cada time faz agora', 'Resumindo'],
+                                      'O dia da montagem em Pinheiros', 'Antes e depois: cada produto num lugar só',
+                                      'Antes e depois: a necessidade vem primeiro', 'Antes e depois: whey com whey, chá com chá',
+                                      'Antes e depois: a ponta ganhou dono'],
+         ['As entregas', 'A devolutiva de vocês', 'Pinheiros: estoque, guia e montagem', 'A prateleira, antes e depois']),
+        ('O que vem agora', 7, ['O piloto: doze semanas em Pinheiros', 'Da loja piloto à rede inteira', 'O que cada time faz agora', 'Resumindo'],
          ['O piloto', 'A rede inteira', 'Quem faz o quê'])]
 
 telas = (T / 'telas.html').read_text()
