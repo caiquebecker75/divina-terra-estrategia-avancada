@@ -61,6 +61,10 @@ if DEP.exists():
     for n, cx, cy, s in LUPAS:
         S = int(W * s); X, Y = int(W * cx - S / 2), int(H * cy - S / 2)
         im.crop((X, Y, X + S, Y + S)).resize((300, 300), Image.LANCZOS).save(OUT / f'ad-lupa-{n}.jpg', quality=82, optimize=True)
+    # Selfie do fim: a câmera da frente espelha a foto (a camiseta da 75 LAB aparece ao contrário); desvira e recorta 4:3.
+    im = ImageOps.mirror(ImageOps.exif_transpose(Image.open(wz('09.12.33 (1)'))).convert('RGB')); W, H = im.size
+    cw = int(W * .92); ch = int(cw * 3 / 4); Y = int(H * .07)
+    im.crop((0, Y, cw, Y + ch)).resize((960, 720), Image.LANCZOS).save(OUT / 'ad-time.jpg', quality=82, optimize=True, progressive=True)
 
 if CAP:
     def conv(nome, larg, saida=None, corte=None):
