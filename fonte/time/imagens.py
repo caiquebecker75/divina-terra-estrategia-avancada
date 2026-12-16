@@ -65,6 +65,13 @@ if DEP.exists():
     im = ImageOps.mirror(ImageOps.exif_transpose(Image.open(wz('09.12.33 (1)'))).convert('RGB')); W, H = im.size
     cw = int(W * .92); ch = int(cw * 3 / 4); Y = int(H * .07)
     im.crop((0, Y, cw, Y + ch)).resize((960, 720), Image.LANCZOS).save(OUT / 'ad-time.jpg', quality=82, optimize=True, progressive=True)
+    # Capa: o símbolo da Divina Terra na parede de tijolo de Pinheiros (recorte quadrado, vira disco) e o corredor da loja montada (fundo 16:9).
+    im = ImageOps.exif_transpose(Image.open(wz('09.12.33 (3)'))).convert('RGB'); W, H = im.size
+    S = int(W * .29); X, Y = int(W * .554 - S / 2), int(H * .214 - S / 2)
+    im.crop((X, Y, X + S, Y + S)).resize((760, 760), Image.LANCZOS).save(OUT / 'capa-emblema.jpg', quality=84, optimize=True, progressive=True)
+    im = ImageOps.exif_transpose(Image.open(wz('09.12.34 (4)'))).convert('RGB'); W, H = im.size
+    ch = int(W * 9 / 16); Y = int(H * .12)
+    im.crop((0, Y, W, Y + ch)).resize((1600, 900), Image.LANCZOS).save(OUT / 'capa-loja.jpg', quality=72, optimize=True, progressive=True)
 
 if CAP:
     def conv(nome, larg, saida=None, corte=None):

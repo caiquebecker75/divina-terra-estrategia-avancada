@@ -22,16 +22,37 @@ svg.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em
 /* 1 capa */
 .k-capa{padding:0!important}
 .k-capa .bg,.k-cap .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.k-capa .vela{position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,15,11,.94) 0%,rgba(38,15,11,.82) 40%,rgba(38,15,11,.25) 72%,rgba(38,15,11,.05) 100%)}
-.k-capa .tx{position:absolute;left:96px;top:200px;width:800px}
-.k-capa h1{font-weight:500;font-size:80px;line-height:1.01;letter-spacing:-.03em;color:var(--iogurte)}
+.k-capa .bg{filter:saturate(.5) brightness(.75)}
+.k-capa .vela{position:absolute;inset:0;background:radial-gradient(circle at 71% 52%,rgba(70,29,23,.55) 0%,rgba(46,18,13,.9) 34%,rgba(38,15,11,.97) 62%),linear-gradient(90deg,rgba(38,15,11,.6),rgba(38,15,11,0))}
+.k-capa .tx{position:absolute;left:96px;top:226px;width:700px}
+.k-capa h1{font-weight:500;font-size:78px;line-height:1.02;letter-spacing:-.03em;color:var(--iogurte)}
 .k-capa h1 em{color:var(--acafrao)}
-.k-capa .tx p{margin-top:30px;font-size:21px;line-height:1.42;color:var(--aveia);max-width:650px}
 .k-capa .selo{position:absolute;left:96px;bottom:118px;display:flex}
 .k-capa .selo div{padding:0 36px;border-left:1px solid rgba(247,245,241,.3)}.k-capa .selo div:first-child{padding-left:0;border:0}
 .k-capa .selo b{display:block;font-family:var(--serif);font-weight:300;font-size:58px;line-height:1;color:var(--acafrao)}
 .k-capa .selo span{display:block;margin-top:6px;font-size:15px;color:var(--aveia)}
 .k-capa .fonte{right:auto}
+/* o selo: símbolo da loja no centro, a frase girando, a rede em pontos e Pinheiros aceso */
+.k-capa .emb{position:absolute;left:800px;top:126px;width:680px;height:680px}
+.k-capa .emb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k-capa .lojas circle{fill:var(--aveia);opacity:.5}
+.k-capa .lema{transform-box:view-box;transform-origin:0 0}
+.k-capa .lema text{font:600 15px var(--sans);letter-spacing:.2em;fill:var(--acafrao)}
+.k-capa .anel{fill:none;stroke:rgba(202,148,42,.55);stroke-width:1.5}
+.k-capa .corre{fill:var(--acafrao)}
+.k-capa .pin{fill:var(--acafrao);stroke:var(--terra);stroke-width:3}
+.k-capa .pin-o{fill:none;stroke:var(--acafrao);stroke-width:2;transform-box:fill-box;transform-origin:center;opacity:0}
+.k-capa .disco{position:absolute;left:150px;top:150px;width:380px;height:380px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px rgba(70,29,23,.9),0 0 0 9px rgba(202,148,42,.6),0 30px 80px rgba(0,0,0,.55)}
+.k-capa .pin-r{position:absolute;transform:translateX(-100%);text-align:right;font-size:15px;line-height:1.35;color:var(--aveia);margin:0;white-space:nowrap}
+.k-capa .pin-r b{display:block;font-size:17px;font-weight:600;color:var(--iogurte)}
+.tela.ativa.k-capa .lema{animation:giraLema 140s linear infinite}
+@keyframes giraLema{to{transform:rotate(360deg)}}
+.tela.ativa.k-capa .lojas circle{animation:acendeLoja .5s ease-out both;animation-delay:calc(.3s + var(--i)*18ms)}
+@keyframes acendeLoja{from{opacity:0}to{opacity:.5}}
+.tela.ativa.k-capa .pin-o{animation:pulsaPin 2.4s ease-out 1.8s infinite}
+@keyframes pulsaPin{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+.tela.ativa.k-capa .disco{animation:entraDisco 1.1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes entraDisco{from{opacity:0;transform:scale(.92)}to{opacity:1}}
 
 /* 2 roteiro em linha de metrô */
 .k-agenda .metro{position:absolute;left:96px;right:96px;top:290px;display:grid;grid-template-columns:repeat(6,1fr)}
