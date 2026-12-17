@@ -38,7 +38,7 @@ def divide(sel):
 def escopo(s):
     "Um seletor do book vira um seletor que só vale dentro das telas .bk; None se for do motor do book."
     if any(s.startswith(m) or (' ' + m) in s for m in MOTOR) or s in ('*', 'button', 'a', 'h1,h2,h3'): return None
-    if s in ('.tela', '.tela.ativa', '.miolo', '.corpo') or s.startswith('.miolo') and s == '.miolo': return None
+    if s in ('.tela', '.tela.ativa'): return None   # miolo e corpo ficam: posicionam o conteúdo da tela
     pdf = ''
     if s.startswith('.pdf '): pdf, s = '.pdf ', s[5:]
     if s.startswith('#stage') or s.startswith('body'): return None

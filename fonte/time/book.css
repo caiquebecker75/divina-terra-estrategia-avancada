@@ -1,4 +1,6 @@
 /* Estilo das telas trazidas do book, só dentro de .bk (gerado por porta_book.py; não editar à mão) */
+.bk .miolo{position:absolute;inset:0}
+.bk .corpo{position:absolute;left:160px;width:1280px;top:78px}
 .bk .sangra{position:absolute;inset:0}
 .bk .cap-s{font-weight:600;margin:14px 0 4px;color:var(--choco);font-size:15px}
 .bk .aba{position:relative;overflow:hidden}
