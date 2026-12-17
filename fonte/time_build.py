@@ -27,7 +27,7 @@ CAPS = [('O contexto', 7, ['O mercado cresce e muda de lugar', 'Lemos a rede int
                         'O planograma, produto por produto', 'Como a cliente sente isso na loja', 'A jornada da cliente',
                         'Os três motivos em uma só visita', 'A loja completa'],
          ['A receita e os tamanhos', 'O planograma', 'A jornada']),
-        ('Próximos passos', 8, ['O calendário da rede', 'O calendário mês a mês', 'O sistema da loja, no celular', 'Os próximos passos', 'Resumindo'],
+        ('Próximos passos', 8, ['O calendário mês a mês', 'O sistema da loja, no celular', 'Os próximos passos', 'Resumindo'],
          ['Calendário e sistema', 'Piloto, PDV e rede'])]
 
 telas = (T / 'telas.html').read_text()
