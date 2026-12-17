@@ -57,3 +57,8 @@
   (document.fonts?document.fonts.ready:Promise.resolve()).then(quando);
   addEventListener('load',quando);
 })();
+
+// visão geral: cada capítulo leva à sua tela
+document.addEventListener('click', e => { const b = e.target.closest('[data-vai]'); if (!b) return; e.stopPropagation(); location.hash = '#' + b.dataset.vai; });
+// PDF: telas com data-sem-pdf mostram só o primeiro estado
+window.__pdfEstados = () => { const t = document.querySelector('.tela.ativa'); const g = t && t.querySelector('[data-abas]'); return g && !g.hasAttribute('data-sem-pdf') ? g.querySelectorAll('.aba').length : 0; };

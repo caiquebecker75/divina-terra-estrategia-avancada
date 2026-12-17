@@ -519,3 +519,68 @@ svg.ic{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.14em
 .k-ad4 .lupa img{width:100%;height:100%;object-fit:cover}
 .k-ad4 .lupa p{font-size:17px;line-height:1.3;color:var(--cinza);max-width:none;margin:0}
 .k-ad4 .lupa b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;color:var(--choco)}
+
+/* ---- versão 2 (revisão de 17/12/2026) ---- */
+/* capa: a frase gira em volta da marca, e os três motivos fecham o círculo */
+.k-capa .tx{top:212px;width:760px}
+.k-capa h1{font-size:70px}
+.k-capa .disco{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#5C2A20,#38150F 70%)}
+.k-capa .disco img{width:190px;height:auto;display:block}
+.k-capa .mot{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.k-capa .mot.cu,.k-fim .mot.cu{stroke:#D98B6E}.k-capa .mot.ab{stroke:#A9C094}.k-capa .mot.ce{stroke:var(--acafrao)}
+.k-capa .motx{font:600 15px var(--sans);letter-spacing:.26em}
+.k-capa .motx.cu,.k-capa .pto.cu{fill:#D98B6E}.k-capa .motx.ab,.k-capa .pto.ab{fill:#A9C094}.k-capa .motx.ce,.k-capa .pto.ce{fill:var(--acafrao)}
+.tela.ativa.k-capa .mot{animation:desenhaMot 1.4s cubic-bezier(.45,0,.2,1) both;animation-delay:calc(.3s + var(--i)*.35s)}
+@keyframes desenhaMot{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.tela.ativa.k-capa .motx,.tela.ativa.k-capa .pto{animation:surge .6s ease-out both;animation-delay:calc(1s + var(--i)*.35s)}
+@keyframes surge{from{opacity:0}to{opacity:1}}
+.pdf .k-capa .mot,.pdf .k-capa .motx,.pdf .k-capa .pto{animation:none!important;opacity:1;stroke-dashoffset:0}
+
+/* motores: o diferencial */
+.k-motor .dif{margin-top:24px;display:flex;gap:14px;align-items:center;background:var(--terra);color:var(--iogurte);border-radius:12px;padding:14px 18px;font-size:18px;line-height:1.3}
+.k-motor .dif svg.ic{font-size:26px;color:var(--acafrao)}.k-motor .dif b{color:var(--acafrao);font-weight:600}
+
+/* planograma: piloto em validação */
+.t-plano .pv{margin-top:28px;display:flex;gap:14px;align-items:flex-start;background:var(--terra);border-radius:14px;padding:18px 20px}
+.t-plano .pv svg.ic{font-size:28px;color:var(--acafrao);margin-top:2px}
+.t-plano .pv p{font-size:16px;line-height:1.35;color:var(--aveia)}.t-plano .pv b{display:block;font-size:19px;font-weight:600;color:var(--iogurte);margin-bottom:4px}
+
+/* calendário geral */
+.k-cal .kc-ano{position:absolute;left:96px;right:96px;top:222px;height:360px}
+.k-cal .kc-ano::before{content:"";position:absolute;left:0;right:0;top:179px;height:2px;background:var(--aveia)}
+.k-cal .kc-ms{position:absolute;left:0;right:0;top:153px;display:grid;grid-template-columns:repeat(12,1fr)}
+.k-cal .kc-ms span{justify-self:center;width:54px;height:54px;border-radius:50%;background:var(--iogurte);border:2px solid var(--aveia);display:grid;place-items:center;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--cinza);box-sizing:border-box}
+.k-cal .kc-ms span.on{background:var(--acafrao);border-color:var(--acafrao);color:var(--terra);box-shadow:0 0 0 7px rgba(202,148,42,.2)}
+.k-cal .kc-dt{position:absolute;left:calc((var(--m) + .5)/12*100%);width:220px;margin-left:-110px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.k-cal .kc-dt.c{top:0;height:153px}.k-cal .kc-dt.b{top:207px;height:150px}.k-cal .kc-dt.c i{order:3}
+.k-cal .kc-dt b{font-size:20px;font-weight:600;line-height:1.2;color:var(--terra)}
+.k-cal .kc-dt small{font-size:15px;line-height:1.25;color:var(--cinza);margin-top:4px}
+.k-cal .kc-dt i{flex:1;width:2px;margin-top:12px;background:linear-gradient(rgba(202,148,42,.25),var(--acafrao))}
+.k-cal .kc-dt.b i{margin:0 0 12px;background:linear-gradient(var(--acafrao),rgba(202,148,42,.25))}
+
+.tela.ativa.k-cal .kc-ms span.on{animation:pop .7s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(.3s + var(--k)*.18s)}
+.tela.ativa.k-cal .kc-dt{animation:surge .7s ease-out both;animation-delay:calc(.6s + var(--k)*.18s)}
+.k-cal .kc-como{position:absolute;left:96px;top:622px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cap)}
+.k-cal .kc-pas{position:absolute;left:96px;right:96px;top:662px;display:grid;grid-template-columns:repeat(3,1fr);gap:110px}
+.k-cal .kc-pa{position:relative;display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(70,29,23,.08)}
+.k-cal .kc-pa .kc-n{position:absolute;left:-12px;top:-12px;width:30px;height:30px;border-radius:50%;background:var(--terra);color:var(--acafrao);font-weight:600;font-size:15px;display:grid;place-items:center}
+.k-cal .kc-pa svg.ic{font-size:28px;width:58px;height:58px;padding:15px;border-radius:50%;background:var(--aveia);color:var(--choco);box-sizing:border-box}
+.k-cal .kc-pa p{text-transform:none;letter-spacing:0;font-size:16px;line-height:1.3;color:var(--cinza)}.k-cal .kc-pa b{text-transform:none;letter-spacing:0;display:block;font-size:20px;font-weight:600;color:var(--terra)}
+
+/* sistema: prévia */
+.k-guia .previa{position:absolute;right:96px;top:88px;display:flex;gap:12px;align-items:center;background:var(--terra);color:var(--aveia);border-radius:12px;padding:12px 18px;font-size:15px;line-height:1.25}
+.k-guia .previa svg.ic{font-size:26px;color:var(--acafrao)}.k-guia .previa b{display:block;font-size:18px;font-weight:600;color:var(--acafrao)}
+
+/* resumindo: o selo da marca no lugar da foto */
+.k-fim .sel{position:absolute;left:1090px;top:170px;width:420px;height:420px}
+.k-fim .sel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.k-fim .sel .lema{transform-box:view-box;transform-origin:0 0}
+.k-fim .sel .lema text{font:600 13px var(--sans);letter-spacing:.2em;fill:var(--acafrao)}
+.k-fim .sel .anel{fill:none;stroke:rgba(202,148,42,.55);stroke-width:1.5}
+.k-fim .sel .disco{position:absolute;left:80px;top:80px;width:260px;height:260px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#5C2A20,#38150F 70%);box-shadow:0 0 0 6px rgba(70,29,23,.9),0 0 0 7px rgba(202,148,42,.6),0 24px 60px rgba(0,0,0,.45)}
+.k-fim .sel .disco img{width:130px;height:auto}
+.tela.ativa.k-fim .sel .lema{animation:giraLema 140s linear infinite}
+.tela.ativa.k-fim .sel .disco{animation:entraDisco 1.1s cubic-bezier(.2,.8,.3,1) .3s both}
+
+/* visão geral: os capítulos levam às telas */
+.bk [data-vai]{cursor:pointer}

@@ -14,21 +14,21 @@ import segno
 def br(n): return f'{n:,}'.replace(',', '.')
 
 # ---------------------------------------------------------------- fio da história: as cinco partes da hora
-CAPS = [('De onde partimos', 8, ['Como chegamos até aqui', 'O que a gente encontrou na loja', 'Metade do caixa vem de um motor só'],
-         ['O caminho até aqui', 'O diagnóstico da loja', 'O peso do suplemento']),
-        ('Para onde vamos', 9, ['A frase que guia a rede', 'Três motivos para entrar na loja', 'Por que esse caminho', 'Como a cliente sente isso na loja'],
-         ['A frase que guia a rede', 'Os três motivos', 'Por que esse caminho']),
-        ('Como a loja muda', 11, ['Todo produto ganhou um lugar', 'O que toda loja tem e o que cada uma escolhe', 'Como se monta uma prateleira',
-                                  'Um planograma para cada tamanho de loja', '2027 mês a mês'],
-         ['Os 16 setores', 'Núcleo, lista e local', 'Prateleira e planograma', 'O calendário de 2027']),
-        ('O que já está pronto', 15, ['Tudo o que já foi entregue', 'A revisão de vocês virou trabalho', 'Pinheiros, a loja do piloto',
-                                      'Antes de montar, o estoque', 'O planograma nos móveis da loja', 'O guia da loja, no celular',
-                                      'O dia da montagem em Pinheiros', 'Antes e depois: cada produto num lugar só',
-                                      'Antes e depois: a necessidade vem primeiro', 'Antes e depois: whey com whey, chá com chá',
-                                      'Antes e depois: a ponta ganhou dono'],
-         ['As entregas', 'A devolutiva de vocês', 'Pinheiros: estoque, guia e montagem', 'A prateleira, antes e depois']),
-        ('O que vem agora', 7, ['O piloto: doze semanas em Pinheiros', 'Da loja piloto à rede inteira', 'O que cada time faz agora', 'Resumindo'],
-         ['O piloto', 'A rede inteira', 'Quem faz o quê'])]
+CAPS = [('O contexto', 7, ['O mercado cresce e muda de lugar', 'Lemos a rede inteira', 'Metade do caixa vem de um motor só'],
+         ['O mercado', 'A rede inteira', 'Os motores de venda']),
+        ('A oportunidade', 7, ['Uma posição que ninguém ocupa', 'Preço todos têm, a conversa não', 'Vender mais para quem já entra'],
+         ['A posição', 'A curadoria', 'Onde crescer']),
+        ('A proposta', 6, ['A frase que guia a rede', 'Uma loja com três motivos', 'Três motivos para entrar na loja'],
+         ['A frase', 'Cuidar, abastecer, celebrar']),
+        ('As categorias', 11, ['Suplemento: ganhar na conversa', 'Granel, barras e sem glúten', 'Empório se vende por ocasião',
+                               'Todo produto ganhou um lugar', 'O papel de cada categoria', 'O que toda loja tem e o que cada uma escolhe'],
+         ['Os três motores', 'Os 16 setores', 'Núcleo, lista e local']),
+        ('A loja', 12, ['Uma receita só para a rede', 'Toda loja se descobre com duas perguntas', 'Mesma receita, prioridades diferentes',
+                        'O planograma, produto por produto', 'Como a cliente sente isso na loja', 'A jornada da cliente',
+                        'Os três motivos em uma só visita', 'A loja completa'],
+         ['A receita e os tamanhos', 'O planograma', 'A jornada']),
+        ('Próximos passos', 7, ['O calendário da rede', 'O sistema da loja, no celular', 'Os próximos passos', 'Resumindo'],
+         ['Calendário e sistema', 'Piloto, PDV e rede'])]
 
 telas = (T / 'telas.html').read_text()
 TIT = re.findall(r'<section class="tela [^"]*" data-titulo="([^"]*)"', telas)
@@ -143,7 +143,7 @@ assert rs['pedir'] == sum(pri.values())
 partes = [('Repor já', 'para repor já'), ('Núcleo a incorporar', 'essenciais'), ('Novo da rede', 'novos'), ('Completar o planograma', 'para completar a prateleira')]
 def conta(t): return len(re.findall(r'class="tela ', (R / t).read_text()))
 VAL = {
-    'metro': metro(), 'radial': radial(), 'gondola': gondola(), 'donut': donut(), 'semanas': semanas(), 'cal1p': cal1p(),
+    'metro': metro() if '{{metro}}' in telas else '', 'radial': radial(), 'gondola': gondola(), 'donut': donut(), 'semanas': semanas(), 'cal1p': cal1p(),
     'qr_guia': qr('https://projetos.75lab.com.br/divina-terra-estrategia-avancada/pinheiros.html'),
     'qr_versoes': qr('https://projetos.75lab.com.br/divina-terra-estrategia-avancada/versoes/'),
     'n_P': '616', 'n_M': '1.274', 'n_G': '1.852',    # planogramas da versão 4, mesmos números da apresentação executiva
@@ -155,8 +155,8 @@ VAL = {
 }
 assert pri['Núcleo a incorporar'] + pri['Novo da rede'] == rs['novo'], (pri, rs)
 for k, v in VAL.items():
-    assert '{{%s}}' % k in telas, k
     telas = telas.replace('{{%s}}' % k, v)
+telas = re.sub(r'\{\{ir:([^}]*)\}\}', lambda m: str(TIT.index(m.group(1)) + 1), telas)
 assert '{{' not in telas, re.findall(r'\{\{\w+\}\}', telas)
 telas = re.sub(r'(<section class="tela [^"]*" data-titulo="([^"]*)"(?:[^>"]|"[^"]*")*>)', lambda m: m.group(1) + fio(m.group(2)), telas)
 
@@ -164,20 +164,18 @@ telas = re.sub(r'(<section class="tela [^"]*" data-titulo="([^"]*)"(?:[^>"]|"[^"
 v = (R / 'versao.txt').read_text().strip()
 sh = (R / 'fonte/exec/shell.html').read_text()
 sh = re.sub(r'<title>.*?</title>', '<title>Divina Terra × 75 LAB · O que construímos e o que vem agora</title>', sh)
-sh = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Apresentação para o time da Divina Terra: de onde partimos, para onde a rede vai, como a loja muda, o que já está pronto e o que cada um faz a partir de agora.">', sh)
+sh = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Apresentação para o time da Divina Terra: o contexto, a oportunidade, a proposta, as categorias, a loja e os próximos passos.">', sh)
 for a, b in [('<link rel="stylesheet" href="assets/exec.css?v=__VERSAO__">',
               '<link rel="stylesheet" href="assets/exec.css?v=__VERSAO__"><link rel="stylesheet" href="assets/dir.css?v=__VERSAO__"><link rel="stylesheet" href="assets/time.css?v=__VERSAO__">'),
              ('href="divina-terra-apresentacao.pdf"', 'href="divina-terra-time.pdf"'),
              ('<script src="assets/exec.js?v=__VERSAO__"></script>',
               '<script src="assets/exec.js?v=__VERSAO__"></script><script src="assets/dir.js?v=__VERSAO__"></script><script src="assets/time.js?v=__VERSAO__"></script>'),
-             ('<a href="manual.html" target="_blank">Manual da estratégia <small>regras e planogramas</small></a>',
-              '<a href="manual.html" target="_blank">Manual da estratégia <small>regras e planogramas</small></a><a href="pinheiros.html" target="_blank">Guia de Pinheiros <small>montar, pedido e busca</small></a>'),
              ('</symbol></svg>', '</symbol>' + (R / 'fonte/icones.svg').read_text() + '</svg>')]:
     assert sh.count(a) == 1, a
     sh = sh.replace(a, b)
 s = sh.replace('__TELAS__', telas).replace('__VERSAO__', v)
 (R / 'time.html').write_text(s)
-css = (T / 'time.css').read_text(); js = (T / 'time.js').read_text()
+css = (T / 'time.css').read_text() + '\n' + (T / 'book.css').read_text(); js = (T / 'time.js').read_text()
 (R / 'assets/time.css').write_text(css); (R / 'assets/time.js').write_text(js)
 bad = [x for x in ('\u2014', '\u2013') if x in s + css + js]
 print('telas', s.count('class="tela '), 'TRAVESSAO!' if bad else 'sem travessao', '| pedido', pri)
