@@ -23,11 +23,11 @@ CAPS = [('O contexto', 7, ['O mercado cresce e muda de lugar', 'Lemos a rede int
         ('As categorias', 11, ['Suplemento: ganhar na conversa', 'Granel, barras e sem glúten', 'Empório se vende por ocasião',
                                'Todo produto ganhou um lugar', 'O papel de cada categoria', 'O que toda loja tem e o que cada uma escolhe'],
          ['Os três motores', 'Os 16 setores', 'Núcleo, lista e local']),
-        ('A loja', 12, ['Uma receita só para a rede', 'Toda loja se descobre com duas perguntas', 'Mesma receita, prioridades diferentes',
+        ('A loja', 11, ['Uma receita só para a rede', 'Toda loja se descobre com duas perguntas', 'Mesma receita, prioridades diferentes',
                         'O planograma, produto por produto', 'Como a cliente sente isso na loja', 'A jornada da cliente',
                         'Os três motivos em uma só visita', 'A loja completa'],
          ['A receita e os tamanhos', 'O planograma', 'A jornada']),
-        ('Próximos passos', 7, ['O calendário da rede', 'O sistema da loja, no celular', 'Os próximos passos', 'Resumindo'],
+        ('Próximos passos', 8, ['O calendário da rede', 'O calendário mês a mês', 'O sistema da loja, no celular', 'Os próximos passos', 'Resumindo'],
          ['Calendário e sistema', 'Piloto, PDV e rede'])]
 
 telas = (T / 'telas.html').read_text()
